@@ -213,7 +213,14 @@ def run_entry(repo, output, entry):
         init = output.parent / ("test-settings-" + str(entry["id"]) + ".init.gradle")
         require(not init.exists(), "Preserve prior test configuration")
         init.write_text("""import org.gradle.api.tasks.testing.Test
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 settingsEvaluated { settings ->
+    settings.pluginManagement.repositories.withType(MavenArtifactRepository).each { repository ->
+        def centralHost = repository.url.host?.toLowerCase(java.util.Locale.ROOT)
+        if (centralHost == 'repo.maven.apache.org' || centralHost == 'repo1.maven.org') {
+            repository.setUrl('__PARITY_ROBOLECTRIC_MIRROR__')
+        }
+    }
     settings.dependencyResolutionManagement.repositories {
         exclusiveContent {
             forRepository {
@@ -243,6 +250,12 @@ allprojects {
 """.replace('__PARITY_ROBOLECTRIC_MIRROR__', ROBOLECTRIC_MIRROR), encoding="utf-8")
         result["testSettingsSha256"] = digest(init)
         result["dependencyMirrorRouting"] = {
+            "pluginManagementCentralRouting": {
+                "sourceHosts": ["repo.maven.apache.org", "repo1.maven.org"],
+                "repository": ROBOLECTRIC_MIRROR,
+                "existingMavenRepositoriesOnly": True,
+                "urlOnlyPreservesOrderAndFilters": True,
+            },
             "gradleRepositoryScope": "settings.dependencyResolutionManagement.repositories.exclusiveContent",
             "gradleExclusiveModule": "org.robolectric:nativeruntime-dist-compat",
             "gradleExclusiveModuleRepository": ROBOLECTRIC_MIRROR,
