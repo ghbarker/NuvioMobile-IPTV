@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 
 FORK = "ghbarker/NuvioMobile-IPTV"
 REF = "refs/heads/docs/mobile-parity-proof-20261201"
+ROBOLECTRIC_MIRROR = "https://maven-central.storage-download.googleapis.com/maven2/"
 VPN_CLASSES = ["com.nuvio.vpn.android.VpnAndroidTest", "com.nuvio.vpn.android.VpnConnectionReadinessTest"]
 SHA = re.compile(r"[0-9a-f]{40}")
 HOST = re.compile(r"com\.nuvio\.app(?:\.[A-Za-z_$][A-Za-z0-9_$]*)+")
@@ -212,6 +213,19 @@ def run_entry(repo, output, entry):
         init = output.parent / ("test-settings-" + str(entry["id"]) + ".init.gradle")
         require(not init.exists(), "Preserve prior test configuration")
         init.write_text("""import org.gradle.api.tasks.testing.Test
+settingsEvaluated { settings ->
+    settings.dependencyResolutionManagement.repositories {
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'ParityRobolectricNativeMirror'
+                    url = '__PARITY_ROBOLECTRIC_MIRROR__'
+                }
+            }
+            filter { includeModule('org.robolectric', 'nativeruntime-dist-compat') }
+        }
+    }
+}
 allprojects {
     tasks.withType(Test).configureEach {
         maxHeapSize = '3g'
@@ -223,10 +237,20 @@ allprojects {
         systemProperty 'user.timezone', 'America/New_York'
         systemProperty 'user.language', 'en'
         systemProperty 'user.country', 'US'
+        systemProperty 'robolectric.dependency.repo.url', '__PARITY_ROBOLECTRIC_MIRROR__'
     }
 }
-""", encoding="utf-8")
+""".replace('__PARITY_ROBOLECTRIC_MIRROR__', ROBOLECTRIC_MIRROR), encoding="utf-8")
         result["testSettingsSha256"] = digest(init)
+        result["dependencyMirrorRouting"] = {
+            "gradleRepositoryScope": "settings.dependencyResolutionManagement.repositories.exclusiveContent",
+            "gradleExclusiveModule": "org.robolectric:nativeruntime-dist-compat",
+            "gradleExclusiveModuleRepository": ROBOLECTRIC_MIRROR,
+            "robolectricRuntimeSystemProperty": "robolectric.dependency.repo.url",
+            "robolectricRuntimeRepository": ROBOLECTRIC_MIRROR,
+            "testInitSha256": result["testSettingsSha256"],
+            "dependencyVersionsChanged": False,
+        }
         common = ["-Pnuvio.android.distribution=full", "-Pnuvio.ios.distribution=appstore", "-Pandroid.injected.build.abi=x86_64",
                   "--max-workers=2", "--no-daemon", "--no-configuration-cache", "--console=plain", "--stacktrace", "--rerun-tasks",
                   "-Dorg.gradle.jvmargs=-Xmx6144m -Dfile.encoding=UTF-8 -Duser.timezone=America/New_York -Duser.language=en -Duser.country=US",
@@ -270,6 +294,9 @@ allprojects {
             dirty = git(repo, "status", "--porcelain").decode().strip()
             result["sourcePreserved"] = before == after and current_head == entry["sha"] and not dirty
             result["sourceAfterHead"], result["gitStatusAfter"] = current_head, dirty
+            if "testSettingsSha256" in result:
+                require(digest(init) == result["testSettingsSha256"], "Test init configuration changed after its proof")
+                result["testSettingsPreserved"] = True
             for path, proof in zip(apk_paths, result.get("apks", [])):
                 require(digest(path) == proof["sha256"], "Final APK changed after its proof")
         except BaseException as error:
