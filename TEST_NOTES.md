@@ -13,8 +13,12 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 
 ## Recordings
 
+- A recording that finishes after dropping out of the list is saved as finished (no longer shows as failed on the next start); a recording deleted while it records stays deleted
+
 ## Faster and lighter
 
 ## Sports
 
 ## Other
+
+- Home: hold an On Demand card for Details, "Remove from Home", or "Remove from Continue Watching" on Continue Watching On Demand
