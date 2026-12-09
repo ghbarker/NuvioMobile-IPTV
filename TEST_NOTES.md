@@ -23,3 +23,4 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 ## Other
 
 - Home: hold an On Demand card for Details, "Remove from Home", or "Remove from Continue Watching" on Continue Watching On Demand
+- Uses less memory: channels you've renamed or renumbered no longer make the app keep two copies of every channel
