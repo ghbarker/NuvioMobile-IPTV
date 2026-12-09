@@ -10,12 +10,9 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 ## Live TV
 
 ## Recordings
-- Series recordings: if catch-up keeps failing on the series' playlist, the episode is saved from the same channel in your other playlists (Backup channels in the series sheet: Automatic, Off, or untick copies)
 
 ## Faster and lighter
 
 ## Sports
 
 ## Other
-- VPN import: falls back to your own file manager when the phone's file picker is missing; you can also open a .ovpn, .conf or ZIP file with the app from a file manager to import it
-- Updated to Nuvio Mobile 1.1.0-beta.6: Calendar wide and landscape layouts, a Premieres switch, direct trailer streams, next-episode sources ready before the post-credits skip, Debrid "link expired" false alarms fixed, Usenet connection fixes, movie resume on MDBList and Simkl, and translation updates
