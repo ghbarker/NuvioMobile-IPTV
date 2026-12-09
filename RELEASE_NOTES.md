@@ -1,7 +1,7 @@
 # Nuvio + IPTV Mobile
 
 ## Highlights
-- **Now on iPhone and iPad:** Corey has brought Nuvio + IPTV Mobile to iOS, and his latest build is up to date with this release. It uses the same Nuvio account sync, so your setup comes with you. Get it from [Corey's latest release](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/tag/ios-v1.1.0-beta.6-build177)
+- **Now on iPhone and iPad:** Corey has brought Nuvio + IPTV Mobile to iOS, and his latest build is up to date with this release. It uses the same Nuvio account sync, so your setup comes with you. Get it from [Corey's latest release](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/latest)
 - **Profiles & Sync:** profiles, sync and backups now live on one page in Settings. You can also choose, setting by setting, what's shared between profiles and what syncs to your other devices, and copy only some settings to another profile. Live TV keeps one **Sync & backups** row that opens it
 - **One Calendar:** Nuvio Mobile's new Calendar (Agenda and Month, with landscape and tablet layouts) with everything from ours built in: games, shows in your guide, recordings and reminders
 - **Backup Channels for series recordings:** when catch-up fails for a series episode, it's saved from the same channel in another playlist instead. Copies are found automatically, and **Backup Channels** in the series menu lets you untick any or turn it off

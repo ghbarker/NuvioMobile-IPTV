@@ -2,7 +2,7 @@
 
 # Nuvio + IPTV Mobile
 
-**Everything in Nuvio Mobile, plus everything IPTV: a Live TV guide, Multiview, a Sports hub that finds every game on your own channels with a live game panel, a Calendar of your shows, movies and games, pause and rewind, catch-up, recordings that skip the commercials, your provider's movies and series in a tidy Nuvio-style view, downloads to watch offline, and a built-in VPN for your playback, all in one app for Android phones and tablets, and now on [iPhone and iPad](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/tag/ios-v1.1.0-beta.6-build177) too. Your Live TV setup follows your Nuvio account, so it's the same on your phone and on your TV.**
+**Everything in Nuvio Mobile, plus everything IPTV: a Live TV guide, Multiview, a Sports hub that finds every game on your own channels with a live game panel, a Calendar of your shows, movies and games, pause and rewind, catch-up, recordings that skip the commercials, your provider's movies and series in a tidy Nuvio-style view, downloads to watch offline, and a built-in VPN for your playback, all in one app for Android phones and tablets, and now on [iPhone and iPad](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/latest) too. Your Live TV setup follows your Nuvio account, so it's the same on your phone and on your TV.**
 
 [![Latest release](https://img.shields.io/github/v/release/homelessbrian/NuvioPlusIPTV-Mobile?include_prereleases&label=latest&style=for-the-badge)](https://github.com/homelessbrian/NuvioPlusIPTV-Mobile/releases)
 [![Downloads](https://img.shields.io/github/downloads/homelessbrian/NuvioPlusIPTV-Mobile/total?style=for-the-badge)](https://github.com/homelessbrian/NuvioPlusIPTV-Mobile/releases)
@@ -22,7 +22,7 @@
 
 ## 🆕 New in this update
 
-- **📱 Now on iPhone and iPad:** Corey has brought Nuvio + IPTV Mobile to iOS, up to date with this release. Get it from [Corey's latest release](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/tag/ios-v1.1.0-beta.6-build177).
+- **📱 Now on iPhone and iPad:** Corey has brought Nuvio + IPTV Mobile to iOS, up to date with this release. Get it from [Corey's latest release](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/latest).
 - **☁️ Profiles & Sync:** profiles, sync and backups on one page in Settings, with a choice for each setting of what's shared between profiles and what syncs.
 - **📅 One Calendar:** Nuvio Mobile's new Calendar (Agenda and Month) with games, guide airings, recordings and reminders built in.
 - **⏺️ Backup Channels for series recordings:** when catch-up fails, the episode is saved from the same channel in another playlist.
@@ -52,7 +52,7 @@ Watch several channels, or several games, at the same time.
 
 - **Setup Sync (Nuvio Account Sync):** sign in to Nuvio and your playlists, guides, favorites, Calendar follows, VPN profiles, behavior and options come back by themselves, on your phone, tablet and TV. Change something on one and it shows up on the others. You can **choose what to sync**.
 - **Works with the TV app:** [Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV) for Google TV, Android TV and Fire TV uses the same setup. Set it up once, on whichever screen is easier.
-- **And on iPhone and iPad:** Corey's [iOS version](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/tag/ios-v1.1.0-beta.6-build177) uses the same Nuvio account sync.
+- **And on iPhone and iPad:** Corey's [iOS version](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/latest) uses the same Nuvio account sync.
 - **Profiles & Sync:** one page in Settings for profiles, sync and backups (Live TV's **Sync & backups** row opens it too). **Choices for each setting** lets you pick, setting by setting, what's shared between profiles and what syncs to your other devices.
 - **Safe syncing:** a missing list never wipes your groups or favorites, the first sync on a new phone combines both sides, and a backup is made automatically before a risky sync.
 - **Encrypted:** your saved setup (which includes your IPTV logins) is encrypted before it's stored.
@@ -229,7 +229,7 @@ Protect what you watch without installing a separate VPN app. **Settings → VPN
 
 Requires **Android 7.0 or newer**. It installs **alongside** the official Nuvio app and other Nuvio IPTV apps.
 
-**On iPhone or iPad?** Corey has brought the app to iOS, up to date with the Android version. Get it from his **[latest release](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/tag/ios-v1.1.0-beta.6-build177)** (it's installed by sideloading).
+**On iPhone or iPad?** Corey has brought the app to iOS, up to date with the Android version. Get it from his **[latest release](https://github.com/CoreyHayward/NuvioPlusIPTV-IOS/releases/latest)** (it's installed by sideloading).
 
 **Updating:** updates appear **inside the app**.
 
