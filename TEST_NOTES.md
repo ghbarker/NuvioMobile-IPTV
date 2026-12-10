@@ -27,3 +27,4 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 - Uses less memory: channels you've renamed or renumbered no longer make the app keep two copies of every channel
 - Home: rows no longer disappear (leaving only Continue Watching) a few seconds after opening the app
 - Favorites and your own groups follow Name (A–Z) / Number sort again; once you rearrange one in Manage channels, that list keeps your order (picking a sort again on the TV puts them back on it)
+- Long-press Favorites or one of your own groups: new "Sort by name (A–Z)" puts that list in A–Z order (you can still rearrange it afterwards)
