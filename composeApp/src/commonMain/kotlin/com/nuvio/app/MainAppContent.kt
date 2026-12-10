@@ -1110,6 +1110,11 @@ internal fun MainAppContent(
         /** The player's Multiview button: the one Multiview, with this channel in the first pane. */
         fun openMultiviewWith(channelKey: String? = null) {
             if (!isMultiviewSupported) return
+            // A game's add-on stream is only known to Sports: its Multiview seeds it in the first pane.
+            if (channelKey?.startsWith("addon:") == true) {
+                openSportsMultiview(channelKey)
+                return
+            }
             channelKey?.let(MultiviewQueue::addFirst)
             navController.navigate(LiveTvMultiviewRoute()) {
                 if (navController.currentRoute is PlayerRoute) popUpTo<PlayerRoute> { inclusive = true }

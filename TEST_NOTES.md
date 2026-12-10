@@ -11,6 +11,7 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 
 - DRM channels from playlists added before the update now play (each playlist is read once more after updating); quoted User-Agent lines are read correctly
 - Backups now find copies of a channel even when playlists space its name differently (e.g. "itv1" and "itv 1"); also used for series recording backup channels
+- Multiview opened from the player while watching a game's add-on stream keeps that stream playing in the first pane (it used to be dropped, leaving the panes empty)
 
 ## Recordings
 
