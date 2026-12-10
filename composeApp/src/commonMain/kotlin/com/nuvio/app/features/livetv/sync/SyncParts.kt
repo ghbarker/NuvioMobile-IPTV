@@ -42,7 +42,7 @@ internal object SyncParts {
         LiveTvKeys.favorites, LiveTvKeys.hiddenChannels, LiveTvKeys.hiddenGroups, LiveTvKeys.hiddenPlaylists, LiveTvKeys.channelNames,
         LiveTvKeys.channelLogos, LiveTvKeys.channelNumbers, LiveTvKeys.groupNames, LiveTvKeys.groupOrder,
         LiveTvKeys.customGroups, LiveTvKeys.channelOrder, LiveTvKeys.channelCopies, LiveTvKeys.channelAudio,
-        LiveTvKeys.pictureShapes, LiveTvKeys.lockedGroups, LiveTvKeys.favoriteGroups, LiveTvKeys.nameRemovals, LiveTvKeys.reminders,
+        LiveTvKeys.pictureShapes, LiveTvKeys.lockedGroups, LiveTvKeys.favoriteGroups, LiveTvKeys.ownOrderLists, LiveTvKeys.nameRemovals, LiveTvKeys.reminders,
         LiveTvKeys.vodHiddenCategories, LiveTvKeys.vodGroupOrder, LiveTvKeys.vodGroupNames, LiveTvKeys.titleMatchFixes,
         LiveTvKeys.vodTidy, LiveTvKeys.vodTidyHidden, LiveTvKeys.vodHiddenHome, LiveTvKeys.recordingWatched,
     )

@@ -25,3 +25,4 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 - Home: hold an On Demand card for Details, "Remove from Home", or "Remove from Continue Watching" on Continue Watching On Demand
 - Uses less memory: channels you've renamed or renumbered no longer make the app keep two copies of every channel
 - Home: rows no longer disappear (leaving only Continue Watching) a few seconds after opening the app
+- Favorites and your own groups follow Name (A–Z) / Number sort again; once you rearrange one in Manage channels, that list keeps your order (picking a sort again on the TV puts them back on it)
