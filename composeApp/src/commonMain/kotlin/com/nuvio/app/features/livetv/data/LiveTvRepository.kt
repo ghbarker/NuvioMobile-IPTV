@@ -167,7 +167,7 @@ internal object LiveTvRepository {
         scope.launch {
             // The channel list saved last time goes on screen first; only playlists that changed
             // since are read again (quietly, the channels already showing).
-            runCatching { mutex.withLock { runCatching { loadSavedChannels() }; rebuildLocked() } }
+            runCatching { mutex.withLock { runCatching { loadSavedChannels() }; rebuildLocked(waitForMovie = true) } }
             // Copies made before they had tags of their own get them now (once; safe to re-run).
             runCatching {
                 val n = prefs.convertCopiesToPlacements(_channels.value)
@@ -197,6 +197,9 @@ internal object LiveTvRepository {
 
     /** An automatic check for anything past its update time; remembers when it finished. */
     private suspend fun autoCheck() {
+        // Automatic updates (downloading and reading playlists and guides) don't start while a
+        // movie or episode plays: they competed with the video for memory and it stalled.
+        VideoPlaying.awaitNoMovie()
         try { runCatching { refreshInternal(forcePlaylists = false, forceEpg = false, routine = true) } }
         finally { lastAutoCheckAt = LiveTvClock.nowMs() }
     }
@@ -745,11 +748,15 @@ internal object LiveTvRepository {
      * changed playlist or guide file): it stays there while the guide is matched again, so the
      * guide is never empty at start-up just because it's being brought up to date.
      */
-    private suspend fun rebuildLocked(matchGuide: Boolean = true) {
+    private suspend fun rebuildLocked(matchGuide: Boolean = true, waitForMovie: Boolean = false) {
         // Channels already on screen (a rebuild after a change): reading the guide again isn't announced.
         val hadChannels = _channels.value.isNotEmpty()
         routineRun = hadChannels
         try {
+            // The start-up load ([waitForMovie]): when the saved list is out of date and playlists
+            // have to be read again, that waits while a movie or episode plays (those reads take a
+            // lot of memory and the video stalled). The saved list itself is already on screen.
+            if (waitForMovie && hadChannels && channelsOutOfDate()) awaitMovieForStartupRead("channel list")
             val t0 = LiveTvClock.nowMs()
             buildChannels()
             if (!hadChannels) REPORT.add("Start-up: channels ready from the saved playlists: ${_channels.value.size} in ${LiveTvClock.nowMs() - t0} ms")
@@ -773,11 +780,29 @@ internal object LiveTvRepository {
                     }
                     routineRun = true
                 }
+                if (waitForMovie) awaitMovieForStartupRead("guide")
                 setStatus(loading = true, message = "Matching guide data…")
                 buildPrograms(settings, targets)
             }
         } finally { routineRun = false }
         _status.value = _status.value.copy(loading = false, loadedOnce = true, silent = false)
+    }
+
+    /** Any playlist whose saved channels are out of date (its file changed since): reading it again is the heavy part. */
+    private fun channelsOutOfDate(): Boolean {
+        val old = _channels.value.groupBy { it.sourceId }
+        return prefs.currentPlaylists().filter { it.liveEnabled && !it.isStalker }.any { pl ->
+            LiveTvFiles.exists(LiveTvDirs.PLAYLISTS, playlistFile(pl.id)) &&
+                (builtSegments[pl.id] != playlistSegment(pl) || old[pl.id] == null)
+        }
+    }
+
+    /** See [rebuildLocked]: waits while a movie or episode plays, and says so in the report. */
+    private suspend fun awaitMovieForStartupRead(what: String) {
+        if (!VideoPlaying.movieOpen.value) return
+        val t0 = LiveTvClock.nowMs()
+        VideoPlaying.awaitNoMovie()
+        REPORT.add("Start-up $what read waited ${(LiveTvClock.nowMs() - t0) / 1000} s for the movie or episode to finish")
     }
 
     private suspend fun sweepLeftoverFiles() = withContext(Dispatchers.Default) {

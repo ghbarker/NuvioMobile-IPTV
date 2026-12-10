@@ -15,6 +15,9 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 
 ## Faster and lighter
 
+- Smoother start: Live TV's saved channels and guide load just after the app's first screen appears (straight away when you open Live TV, Sports, Multiview or a Home Live TV row), and Sports reads the other leagues' saved scores only when they're needed or a few minutes later
+- Opening the app while a movie or episode plays no longer re-reads an out-of-date channel list or guide until it ends, and automatic playlist/guide updates wait until it ends (stops the video stalling)
+
 ## Sports
 
 ## Other
