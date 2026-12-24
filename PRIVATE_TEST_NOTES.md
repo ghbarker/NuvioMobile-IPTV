@@ -17,5 +17,7 @@ uses the box instead and leaves this file alone.
 
 
 ## Sports
+- Fixed: Sports no longer says it couldn't reach the scores service when only one league has a problem (ESPN dropped rugby's Nations Championship). A league that fails is also asked less often. Please leave Sports open for a while and check that the red message stays away, and that it does appear after a few minutes offline.
 
 ## Other
+- Fixed: a stray \ showed in front of apostrophes and quote marks in some texts, in every language.
