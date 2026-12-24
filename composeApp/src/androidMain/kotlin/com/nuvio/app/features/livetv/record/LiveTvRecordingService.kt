@@ -33,16 +33,29 @@ class LiveTvRecordingService : Service() {
          */
         @Volatile private var running = false
 
+        /** A start Android hasn't delivered yet, and whether it was asked to stop meanwhile. */
+        private var starting = false
+        private var stopWanted = false
+
+        @Synchronized
         fun start(context: Context) {
+            stopWanted = false
             if (running) return
             val intent = Intent(context, LiveTvRecordingService::class.java)
-            runCatching {
+            starting = runCatching {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.startForegroundService(intent)
                 else context.startService(intent)
-            }
+            }.isSuccess
         }
 
+        @Synchronized
         fun stop(context: Context) {
+            // Stopping a foreground service before it has shown its notification closes the app:
+            // let it start, and it stops itself.
+            if (starting) {
+                stopWanted = true
+                return
+            }
             running = false
             runCatching { context.stopService(Intent(context, LiveTvRecordingService::class.java)) }
         }
@@ -91,6 +104,16 @@ class LiveTvRecordingService : Service() {
         } catch (e: Exception) {
             // Not allowed right now (Android 12+ from the background): recording still runs while the app is open.
         }
+        val stopNow = synchronized(Companion) {
+            starting = false
+            stopWanted.also { stopWanted = false }
+        }
+        if (stopNow) {
+            running = false
+            runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
+            stopSelf()
+            return START_NOT_STICKY
+        }
         if (wakeLock == null) {
             wakeLock = runCatching {
                 (getSystemService(Context.POWER_SERVICE) as PowerManager)
@@ -111,6 +134,7 @@ class LiveTvRecordingService : Service() {
 
     override fun onDestroy() {
         running = false
+        synchronized(Companion) { starting = false }
         runCatching { wakeLock?.takeIf { it.isHeld }?.release() }
         runCatching { wifiLock?.takeIf { it.isHeld }?.release() }
         wakeLock = null
