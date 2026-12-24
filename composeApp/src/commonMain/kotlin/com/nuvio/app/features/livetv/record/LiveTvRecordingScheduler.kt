@@ -823,7 +823,8 @@ internal object LiveTvRecordingScheduler {
                     // One live recording per channel: an earlier show's extra time can still be
                     // using it. Keep this one and try again while it can still be recorded.
                     val retry = if (recording.isRecording && recording.programStartMs != s.startMs) {
-                        val retryAt = minOf(s.stopMs, maxOf(recording.stopAtMs, LiveTvClock.nowMs() + QUEUE_WAIT_MS))
+                        // Just after it stops, not at that moment: it is still closing then.
+                        val retryAt = minOf(s.stopMs, maxOf(recording.stopAtMs, LiveTvClock.nowMs()) + AFTER_STOP_MS)
                         s.copy(nextTryMs = retryAt)
                     } else null
                     _schedules.value = _schedules.value.mapNotNull { if (it == pending) retry else it }
@@ -956,6 +957,9 @@ internal object LiveTvRecordingScheduler {
 
     /** A catch-up download waiting for another from the same provider checks again this often. */
     private const val QUEUE_WAIT_MS = 60_000L
+
+    /** A show waiting for the channel's earlier recording tries again this long after it stops. */
+    private const val AFTER_STOP_MS = 5_000L
 
     /** Failures that mean "no connection at all", not "the provider said no". */
     /** Failures a later try can't fix by itself: no room left to save to. */

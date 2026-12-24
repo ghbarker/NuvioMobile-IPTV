@@ -68,9 +68,20 @@ class RecordingQueueAndKeepTest {
 
         LiveTvRecordingScheduler.fire("next")
 
-        verify(timeout = 5_000) { RecordingPlatform.scheduleAlarm("next", now + 240_000) }
-        assertEquals(listOf(now + 240_000), schedules.value.map { it.nextTryMs })
+        verify(timeout = 5_000) { RecordingPlatform.scheduleAlarm("next", now + 245_000) }
+        assertEquals(listOf(now + 245_000), schedules.value.map { it.nextTryMs })
         verify(exactly = 0) { RecordingNotices.show(any()) }
+    }
+
+    @Test fun aShowTriesAgainInSecondsWhileTheEarlierOneIsClosing() {
+        val next = RecordingSchedule("closing", snapshot, "Next", null, null, now, now + 3_600_000, false)
+        schedules.value = listOf(next)
+        every { LiveTvRecorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } returns
+            recording("earlier", now - 3_600_000, RecordingStatus.RECORDING).copy(stopAtMs = now)
+
+        LiveTvRecordingScheduler.fire("closing")
+
+        verify(timeout = 5_000) { RecordingPlatform.scheduleAlarm("closing", now + 5_000) }
     }
 
     @Test fun keepTheLastSparesKeptRecordingsAndIgnoresFailedOnes() {
