@@ -6,6 +6,10 @@ import org.junit.Test
 import kotlin.test.*
 
 class GuideSpanTest {
+    @Test fun twoWeeksStillFitsWhereItAlreadyDid() {
+        for (density in listOf(2.625f, 3f)) assertTrue(maxGuideHoursBack(240 * density) >= 14 * 24, "density $density")
+    }
+
     @Test fun theLongestGuideStillFitsInOneRow() {
         for (density in listOf(2f, 2.625f, 3f, 3.5f, 4f)) {
             val hourPx = 240 * density
