@@ -387,6 +387,16 @@ internal object LiveTvRecordingScheduler {
             guideStartMs = guideStartMs ?: 0L,
         )
         if (startImmediately && !useCatchup && now >= program.startMs) {
+            // An earlier show's extra time can still be using the channel: wait for it, as a
+            // scheduled recording does.
+            val active = LiveTvRecorder.activeFor(channel.key)
+            if (active != null && active.programStartMs != program.startMs) {
+                val retryAt = minOf(program.stopMs, maxOf(active.stopAtMs, now + QUEUE_WAIT_MS))
+                val whenText = com.nuvio.app.core.format.formatLocalDateTime(program.startMs)
+                return s.copy(nextTryMs = retryAt) to LiveTvRecorder.text("Set to record \"$title\" ($whenText)") {
+                    getString(Res.string.livetv_rec_schedule_set, title, whenText)
+                }
+            }
             scope.launch {
                 immediateStartLock.withLock {
                     if (LiveTvRecorder.activeFor(channel.key) != null) return@withLock
@@ -670,9 +680,11 @@ internal object LiveTvRecordingScheduler {
         val keep = _series.value.firstOrNull { it.id == seriesId }?.keepLast ?: return
         if (keep <= 0) return
         LiveTvRecorder.recordings.value
-            .filter { it.seriesId == seriesId && !it.isRecording }
+            // Only finished recordings count: a failed one must not push out a good one.
+            .filter { it.seriesId == seriesId && it.status == RecordingStatus.DONE }
             .sortedByDescending { it.programStartMs.takeIf { s -> s > 0 } ?: it.startedAtMs }
             .drop(keep)
+            .filterNot { it.keepForever }
             .forEach { LiveTvRecorder.delete(it.id) }
     }
 
@@ -790,7 +802,8 @@ internal object LiveTvRecordingScheduler {
     /** An alarm went off (or a time already passed): start the recording or the download. */
     fun fire(id: String) {
         scope.launch {
-            if (!loadedOnce) load()
+            // Always: it waits for a read of the saved schedules that's still going on.
+            load()
             val pending = _schedules.value.firstOrNull { it.id == id } ?: run { LiveTvRecorder.stopServiceIfIdle(); return@launch }
             val s = resolveGuide(pending)
             if (_schedules.value.none { it == pending }) return@launch
@@ -815,27 +828,27 @@ internal object LiveTvRecordingScheduler {
                             } else LiveTvRecorder.text("\"${s.title}\" was recorded") { getString(Res.string.livetv_rec_schedule_recorded, s.title) })
                         }, seriesId = s.seriesId)
                 }
-                if (matchKeyword) {
-                    val started = mutex.withLock {
-                        if (pending !in _schedules.value) return@launch
-                        val recording = startRecording()
-                        val retry = if (recording.isRecording && recording.programStartMs != s.startMs) {
-                            // Another airing's post-roll can still be using the same channel.
-                            val retryAt = minOf(s.stopMs, maxOf(recording.stopAtMs, LiveTvClock.nowMs() + QUEUE_WAIT_MS))
-                            s.copy(nextTryMs = retryAt)
-                        } else null
-                        _schedules.value = _schedules.value.mapNotNull { if (it == pending) retry else it }
-                        save()
-                        retry?.let(::arm)
-                        retry == null
-                    }
-                    if (!started) { LiveTvRecorder.stopServiceIfIdle(); return@launch }
-                } else {
-                    markSeen(s)
-                    startRecording()
-                    remove(s)
+                var failed = false
+                val started = mutex.withLock {
+                    if (pending !in _schedules.value) return@launch
+                    val recording = startRecording()
+                    failed = recording.status == RecordingStatus.FAILED
+                    // One live recording per channel: an earlier show's extra time can still be
+                    // using it. Keep this one and try again while it can still be recorded.
+                    val retry = if (recording.isRecording && recording.programStartMs != s.startMs) {
+                        // Just after it stops, not at that moment: it is still closing then.
+                        val retryAt = minOf(s.stopMs, maxOf(recording.stopAtMs, LiveTvClock.nowMs()) + AFTER_STOP_MS)
+                        s.copy(nextTryMs = retryAt)
+                    } else null
+                    _schedules.value = _schedules.value.mapNotNull { if (it == pending) retry else it }
+                    save()
+                    retry?.let(::arm)
+                    retry == null
                 }
-                RecordingNotices.show(LiveTvRecorder.text("Recording \"${s.title}\" on ${channel.name}") { getString(Res.string.livetv_rec_schedule_recording_on, s.title, channel.name) })
+                if (!started) { LiveTvRecorder.stopServiceIfIdle(); return@launch }
+                if (!matchKeyword) markSeen(s)
+                // A start that failed has already said so: don't replace that notice.
+                if (!failed) RecordingNotices.show(LiveTvRecorder.text("Recording \"${s.title}\" on ${channel.name}") { getString(Res.string.livetv_rec_schedule_recording_on, s.title, channel.name) })
                 if (_repeats.value.any { it.id == s.seriesId }) expandRepeats()
                 return@launch
             }
@@ -958,6 +971,9 @@ internal object LiveTvRecordingScheduler {
 
     /** A catch-up download waiting for another from the same provider checks again this often. */
     private const val QUEUE_WAIT_MS = 60_000L
+
+    /** A show waiting for the channel's earlier recording tries again this long after it stops. */
+    private const val AFTER_STOP_MS = 5_000L
 
     /** Failures that mean "no connection at all", not "the provider said no". */
     /** Failures a later try can't fix by itself: no room left to save to. */
