@@ -21,3 +21,4 @@ uses the box instead and leaves this file alone.
 
 ## Other
 - Fixed: a stray \ showed in front of apostrophes and quote marks in some texts, in every language.
+- Playback › Up Next: "Are You Still Watching?" now always shows. It is greyed out, with a note, while Auto-play Next Episode is off.

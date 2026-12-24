@@ -36,3 +36,4 @@ too. Typing in the box uses the box instead and leaves this file alone.
 - Music add-ons now play on the phone's speaker and Bluetooth instead of falling back to YouTube (bArKEr). A song an add-on doesn't have can take up to 6 seconds to start.
 - Home's Live TV rows have a switch to hide channel numbers (the row's own options).
 - Settings › Downloads has a switch to hide Download in the ⋮ menu on movie and show pages.
+- Playback › Up Next: "Are You Still Watching?" now always shows. It is greyed out, with a note, while Auto-play Next Episode is off.
