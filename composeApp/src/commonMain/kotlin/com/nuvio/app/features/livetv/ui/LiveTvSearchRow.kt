@@ -133,24 +133,25 @@ internal fun LiveTvSearchRow(
         }
         LiveTvRepository.ensureLoaded()
     }
-    LaunchedEffect(query, list.visible, programs, revision) {
+    val guideShift = rememberGuideShiftMs()
+    LaunchedEffect(query, list.visible, programs, revision, guideShift) {
         if (query.trim().length < 2) return@LaunchedEffect
         delay(300)
         val now = LiveTvClock.nowMs()
         hits = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             val visible = list.visible
             if (!com.nuvio.app.features.livetv.data.GuideDemand.onDemand || programs.isNotEmpty()) {
-                return@withContext liveTvSearchHits(visible, programs, query, now)
+                return@withContext liveTvSearchHits(visible, programs, query, now - guideShift).shown(guideShift)
             }
             // Preserve channel-first ranking and two-character searches. Never retain an entire
             // guide for a search. Stop paging as soon as the same result limit has been reached.
             val named = LiveTvViewState.search(visible, query.trim()).distinctBy { it.key }.take(MAX_HITS)
-            val active = LiveTvRepository.displayedNowNext(named.map { it.key }, now)
+            val active = shownNowNext(named.map { it.key }, now, guideShift)
             val out = named.map { LiveSearchHit(it, active[it.key]?.now, active[it.key]?.now != null) }.toMutableList()
             val seen = named.mapTo(HashSet()) { it.key }
             if (out.size < MAX_HITS) {
                 for (batch in visible.asSequence().filterNot { it.key in seen }.chunked(96)) {
-                    val guide = LiveTvRepository.programsIn(batch.map { it.key }, now, now + AHEAD_MS)
+                    val guide = shownProgramsIn(batch.map { it.key }, now, now + AHEAD_MS, guideShift)
                     for (item in liveTvSearchHits(batch, guide, query, now)) {
                         if (seen.add(item.channel.key)) out += item
                         if (out.size == MAX_HITS) return@withContext out
@@ -391,3 +392,6 @@ internal fun OnDemandSearchRows(
         }
     }
 }
+
+private fun List<LiveSearchHit>.shown(shiftMs: Long): List<LiveSearchHit> =
+    if (shiftMs == 0L) this else map { it.copy(program = it.program?.shiftedBy(shiftMs)) }

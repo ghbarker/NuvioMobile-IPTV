@@ -185,8 +185,9 @@ internal fun LiveTvPlayerOverlay(
             }
         }
     }
-    val nearby by produceState(emptyMap<String, String>(), adjacent, now, generation) {
-        value = LiveTvRepository.displayedNowNext(adjacent, now)
+    val guideShift = rememberGuideShiftMs()
+    val nearby by produceState(emptyMap<String, String>(), adjacent, now, generation, guideShift) {
+        value = shownNowNext(adjacent, now, guideShift)
             .mapNotNull { (key, entry) -> entry.now?.title?.let { key to it } }.toMap()
     }
     fun nowTitle(c: LiveChannel): String? = nearby[c.key]
@@ -668,10 +669,11 @@ private fun MiniGuide(channels: List<LiveChannel>, currentKey: String?, now: Lon
     val from = (now / SLOT_MS) * SLOT_MS
     val to = from + 4 * HOUR_MS
     var programs by remember { mutableStateOf<Map<String, List<EpgProgram>>>(emptyMap()) }
-    LaunchedEffect(channels, from) {
+    val guideShift = rememberGuideShiftMs()
+    LaunchedEffect(channels, from, guideShift) {
         val out = HashMap<String, List<EpgProgram>>()
         channels.map { it.key }.chunked(100).forEach { part ->
-            out += LiveTvRepository.programsIn(part, from, to)
+            out += shownProgramsIn(part, from, to, guideShift)
             programs = HashMap(out)
         }
     }
