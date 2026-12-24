@@ -1,6 +1,9 @@
 package com.nuvio.app.features.livetv.record
 
 import android.app.Application
+import com.nuvio.app.features.livetv.AtomicFileHostShadow
+import com.nuvio.app.features.livetv.HostFileIdentityRule
+import com.nuvio.app.features.livetv.data.LiveTvAtomicSmallFile
 import com.nuvio.app.features.livetv.data.LiveTvFiles
 import com.nuvio.app.features.livetv.data.LiveTvPreferences
 import com.nuvio.app.features.livetv.model.*
@@ -8,18 +11,22 @@ import io.mockk.*
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.File
+import java.nio.file.Files
 import kotlin.test.*
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class)
+@Config(sdk = [34], application = Application::class, shadows = [AtomicFileHostShadow::class])
 class RecordingResumeTest {
     private val now = 1_800_000_000_000L
     private val channel = LiveChannel("ch", "source", "Source", "Channel", null, null, null, "group", "Group", 1, "https://example.invalid/live")
-    private var file: String? = null
+    @get:Rule val fileIdentity = HostFileIdentityRule()
+    private lateinit var root: File
     private var wasLoaded = false
 
     private val loadedOnce = LiveTvRecordingScheduler::class.java.getDeclaredField("loadedOnce").apply { isAccessible = true }
@@ -37,8 +44,11 @@ class RecordingResumeTest {
         wasLoaded = loadedOnce.get(LiveTvRecordingScheduler) as Boolean
         loadedOnce.set(LiveTvRecordingScheduler, true)
         mockkObject(LiveTvFiles, LiveTvPreferences, LiveTvClock, LiveTvRecorder)
-        every { LiveTvFiles.readSmallAtomic(any(), any()) } answers { file }
-        every { LiveTvFiles.writeSmallAtomic(any(), any(), any(), any()) } answers { file = thirdArg(); true }
+        // The real private-file store, which only takes the names it knows.
+        root = Files.createTempDirectory("nuvio-resume-").toFile()
+        val store = LiveTvAtomicSmallFile(root)
+        every { LiveTvFiles.readSmallAtomic(any(), any(), any()) } answers { store.read(firstArg(), secondArg(), thirdArg()) }
+        every { LiveTvFiles.writeSmallAtomic(any(), any(), any(), any()) } answers { store.write(firstArg(), secondArg(), thirdArg(), lastArg()) }
         every { LiveTvClock.nowMs() } returns now
         every { LiveTvRecorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } returns
             recording("again", now + 600_000)
@@ -49,6 +59,7 @@ class RecordingResumeTest {
         restart()
         unmockkObject(LiveTvFiles, LiveTvPreferences, LiveTvClock, LiveTvRecorder)
         loadedOnce.set(LiveTvRecordingScheduler, wasLoaded)
+        root.deleteRecursively()
     }
 
     @Test fun aCutOffRecordingWithTimeLeftIsStartedAgainOnce() = runBlocking {
