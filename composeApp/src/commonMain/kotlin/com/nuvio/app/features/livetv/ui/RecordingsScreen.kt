@@ -907,8 +907,10 @@ private fun RecordingPosterCard(
             }
         }
         Spacer(Modifier.height(NuvioTokens.Space.s4))
-        Text(title, style = MaterialTheme.typography.bodyMedium, color = tokens.colors.textPrimary, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(line, style = MaterialTheme.typography.bodySmall, color = if (lineIsError) tokens.colors.danger else tokens.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        // Inset, or the card's rounded corner cuts into the first letter.
+        val inset = Modifier.padding(horizontal = NuvioTokens.Space.s4)
+        Text(title, style = MaterialTheme.typography.bodyMedium, color = tokens.colors.textPrimary, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = inset)
+        Text(line, style = MaterialTheme.typography.bodySmall, color = if (lineIsError) tokens.colors.danger else tokens.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = inset)
     }
 }
 
