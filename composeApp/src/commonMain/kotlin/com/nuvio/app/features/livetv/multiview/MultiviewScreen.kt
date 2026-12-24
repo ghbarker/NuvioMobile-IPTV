@@ -282,9 +282,10 @@ fun MultiviewScreen(
 
     // Now-showing titles for the pane labels, refreshed each minute from the guide in memory.
     val paneKeys = permittedSelection.channels.take(permittedSelection.layout.paneCount).mapNotNull { it?.key }
-    val nowShowing by produceState(emptyMap<String, String>(), paneKeys) {
+    val guideShift = com.nuvio.app.features.livetv.ui.rememberGuideShiftMs()
+    val nowShowing by produceState(emptyMap<String, String>(), paneKeys, guideShift) {
         while (true) {
-            value = LiveTvRepository.displayedNowNext(paneKeys).mapNotNull { (key, nn) -> nn.now?.title?.let { key to it } }.toMap()
+            value = LiveTvRepository.displayedNowNext(paneKeys, com.nuvio.app.features.livetv.model.LiveTvClock.nowMs() - guideShift).mapNotNull { (key, nn) -> nn.now?.title?.let { key to it } }.toMap()
             kotlinx.coroutines.delay(60_000L)
         }
     }
