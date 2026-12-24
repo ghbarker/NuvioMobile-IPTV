@@ -9,6 +9,7 @@ too. Typing in the box uses the box instead and leaves this file alone.
 -->
 
 ## Live TV
+- Move several channels or groups at once (Discord #233): in Manage, long-press to select more than one, then drag any of them to move them all. Back clears the selection. To test: a few favorites that aren't next to each other, groups, and dragging the same one twice in a row.
 - Stream format is now set for each Xtream playlist: tap the playlist, then Stream format. Changing it for all of them in Settings › Live TV asks first, so it no longer replaces the formats you picked on your TV without warning.
 - A failed update no longer replaces your saved channel list with a broken one (bArKEr).
 - If a different account signs in on this phone, the app asks before syncing instead of mixing the two setups. Please try it if two people share a device.
@@ -31,3 +32,5 @@ too. Typing in the box uses the box instead and leaves this file alone.
 - Trailers have one more way to find their video. Please check that they still play.
 - On Demand keeps your saved titles and categories when the provider sends a bad reply (bArKEr).
 - Music add-ons now play on the phone's speaker and Bluetooth instead of falling back to YouTube (bArKEr). A song an add-on doesn't have can take up to 6 seconds to start.
+- Home's Live TV rows have a switch to hide channel numbers (the row's own options).
+- Settings › Downloads has a switch to hide Download in the ⋮ menu on movie and show pages.
