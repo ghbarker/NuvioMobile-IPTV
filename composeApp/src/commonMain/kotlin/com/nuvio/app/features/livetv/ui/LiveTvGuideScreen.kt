@@ -1,5 +1,6 @@
 package com.nuvio.app.features.livetv.ui
 
+import com.nuvio.app.features.livetv.reminders.askForNotices
 import nuvio.composeapp.generated.resources.livetv_guide_filtered
 import com.nuvio.app.features.player.languageLabelResForCode
 import androidx.compose.material.icons.outlined.FilterAlt
@@ -1059,7 +1060,7 @@ internal fun ProgramDetailsDialog(
                         selected = reminded,
                         onClick = {
                             LiveTvReminders.start()
-                            LiveTvReminders.toggle(Reminder(channel.key, channel.name, full.title, program.startMs))
+                            if (LiveTvReminders.toggle(Reminder(channel.key, channel.name, full.title, program.startMs))) askForNotices()
                         },
                     )
                 }
@@ -1068,7 +1069,7 @@ internal fun ProgramDetailsDialog(
                     selected = scheduled,
                     onClick = {
                         if (scheduled) LiveTvRecordingScheduler.cancel(channel.key, program.startMs)
-                        else NuvioToastController.show(LiveTvRecordingScheduler.add(channel, full))
+                        else { NuvioToastController.show(LiveTvRecordingScheduler.add(channel, full)); askForNotices() }
                         onDismiss()
                     },
                 )
@@ -1078,7 +1079,7 @@ internal fun ProgramDetailsDialog(
                     selected = series != null,
                     onClick = {
                         if (series != null) LiveTvRecordingScheduler.removeSeries(series.id)
-                        else NuvioToastController.show(LiveTvRecordingScheduler.addSeries(channel, full))
+                        else { NuvioToastController.show(LiveTvRecordingScheduler.addSeries(channel, full)); askForNotices() }
                         onDismiss()
                     },
                 )
@@ -1088,6 +1089,7 @@ internal fun ProgramDetailsDialog(
                     selected = false,
                     onClick = {
                         NuvioToastController.show(LiveTvRecordingScheduler.addSeries(channel, full, newOnly = true))
+                        askForNotices()
                         onDismiss()
                     },
                 )
