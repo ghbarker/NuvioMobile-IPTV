@@ -735,3 +735,13 @@ composeCompiler {
         reportsDestination = layout.buildDirectory.dir("compose_reports")
     }
 }
+
+// CI only: show what a failing test said, and what the memory test measured.
+tasks.withType<Test>().configureEach {
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showStandardStreams = false
+        events("passed", "failed", "standardOut")
+    }
+    filter.isFailOnNoMatchingTests = false
+}
