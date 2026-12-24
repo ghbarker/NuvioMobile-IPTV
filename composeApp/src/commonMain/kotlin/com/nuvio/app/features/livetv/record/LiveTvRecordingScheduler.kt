@@ -491,7 +491,7 @@ internal object LiveTvRecordingScheduler {
      * airings the guide marks as new). The airing it was picked from is recorded too when it
      * counts (it may be on now), so a later repeat of that episode isn't recorded instead.
      */
-    fun addSeries(channel: LiveChannel, program: EpgProgram, newOnly: Boolean = false): String {
+    fun addSeries(channel: LiveChannel, program: EpgProgram, newOnly: Boolean = false, guideStartMs: Long? = program.startMs): String {
         val title = RecordingRules.cleanTitle(program.title)
         seriesFor(channel.key, title)?.let {
             return LiveTvRecorder.text("\"$title\" is already set to record") { getString(Res.string.livetv_rec_schedule_series_already, title) }
@@ -505,7 +505,7 @@ internal object LiveTvRecordingScheduler {
                 save()
             }
             if (takePicked) {
-                val (s, _) = prepare(channel, program, rule.id)
+                val (s, _) = prepare(channel, program, rule.id, guideStartMs)
                 s?.let { insert(it) }
                 if (s == null) RecordingRules.episodeKey(program.episode)?.let { ep ->
                     // Recording now: remember the episode, so its repeats are skipped.
@@ -744,8 +744,11 @@ internal object LiveTvRecordingScheduler {
             }
             // Episodes set in this pass (each one is in the list before the next airing is looked at).
             val setNow = mutableSetOf<String>()
-            val listings = runCatching { LiveTvRepository.channelSchedule(rule.channel.key, now, now + 7L * 24 * 3_600_000L) }.getOrDefault(emptyList())
-            listings.filter { RecordingRules.normalizeTitle(it.title) == rule.norm && it.stopMs > now }.forEach { p ->
+            val from = now - guideOffset
+            val listings = runCatching { LiveTvRepository.channelSchedule(rule.channel.key, from, from + 7L * 24 * 3_600_000L) }.getOrDefault(emptyList())
+            listings.filter { RecordingRules.normalizeTitle(it.title) == rule.norm && it.stopMs + guideOffset > now }.forEach { listing ->
+                // Set at the time shown in the guide; the stored time still finds its details.
+                val p = listing.copy(startMs = listing.startMs + guideOffset, stopMs = listing.stopMs + guideOffset)
                 // New episodes only: repeats (airings without the guide's NEW mark) are left out.
                 if (rule.newOnly && !RecordingRules.isNewTitle(p.title)) return@forEach
                 // The episode by its number from the guide: a repeat of one recorded before (even
@@ -763,7 +766,7 @@ internal object LiveTvRecordingScheduler {
                         }))
                 if (already || p.startMs <= now) return@forEach
                 ep?.let { setNow.add(it) }
-                prepare(channel, p, rule.id).first?.let { insert(it) }
+                prepare(channel, p, rule.id, guideStartMs = listing.startMs).first?.let { insert(it) }
             }
         }
     }

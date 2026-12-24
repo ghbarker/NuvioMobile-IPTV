@@ -171,6 +171,7 @@ fun LiveTvGuideScreen(
     }.collectAsStateWithLifecycle()
     val generation by LiveTvRepository.guideGeneration.collectAsStateWithLifecycle()
     val settings by LiveTvPreferences.settings.collectAsStateWithLifecycle()
+    val guideShift = settings.epgOffsetMinutes * 60_000L
     val now by produceState(LiveTvClock.nowMs()) {
         while (true) { value = LiveTvClock.nowMs(); delay(30_000) }
     }
@@ -262,7 +263,8 @@ fun LiveTvGuideScreen(
                     val end = coverageStart + 24 * HOUR_MS
                     val coverage = HashMap<String, GuideCoverage>(languageChannels.size)
                     for (batch in languageChannels.chunked(150)) {
-                        val listings = LiveTvRepository.guideCoverageListings(batch.map { it.key }, coverageStart, end)
+                        val listings = LiveTvRepository.guideCoverageListings(batch.map { it.key }, coverageStart - guideShift, end - guideShift)
+                            .shiftedBy(guideShift)
                         for (channel in batch) {
                             coverage[channel.key] = guideCoverage(
                                 originals[channel.key] ?: channel, listings[channel.key].orEmpty(), coverageStart, end,
@@ -300,7 +302,7 @@ fun LiveTvGuideScreen(
     }
     // Keep the whole time axis for gap/replay calculations, but only for the current
     // page and adjacent rows. Never interpret a pending read as an empty schedule.
-    LaunchedEffect(channels, generation, gridStart, gridEnd) {
+    LaunchedEffect(channels, generation, gridStart, gridEnd, guideShift) {
         snapshotFlow {
             val first = listState.firstVisibleItemIndex
             val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: first + 9
@@ -308,7 +310,7 @@ fun LiveTvGuideScreen(
         }.distinctUntilChanged().collectLatest { range ->
             val keys = range.map { channels[it].key }
             if (keys.isEmpty()) return@collectLatest
-            val rows = LiveTvRepository.programsIn(keys, gridStart, gridEnd)
+            val rows = shownProgramsIn(keys, gridStart, gridEnd, guideShift)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             nearby = range.map { channels[it] }
             cachedPrograms = rows
@@ -342,8 +344,8 @@ fun LiveTvGuideScreen(
                         // The grid's light read omits descriptions. Check the full stored rows
                         // before replacing a channel-name block that could be a real listing.
                         val listings = LiveTvRepository.guideCoverageListings(
-                            batch.map { it.key }, events.minOf { it.startMs }, events.maxOf { it.stopMs },
-                        )
+                            batch.map { it.key }, events.minOf { it.startMs } - guideShift, events.maxOf { it.stopMs } - guideShift,
+                        ).shiftedBy(guideShift)
                         for ((index, channel) in batch.withIndex()) {
                             val event = events[index]
                             val hasListing = listings[channel.key].orEmpty().any {
@@ -395,7 +397,7 @@ fun LiveTvGuideScreen(
             val keys = visible.filter { it.stalker != null }.map { it.key }
             if (keys.isEmpty()) return@collectLatest
             // Render the existing cache first. Only missing historical data of on-screen rows uses the portal API.
-            val cached = LiveTvRepository.programsIn(keys, window.first, window.second)
+            val cached = shownProgramsIn(keys, window.first, window.second, guideShift)
             for (channel in visible.filter { it.stalker != null }) {
                 val rows = cached[channel.key].orEmpty()
                 val current = LiveTvRepository.channels.value.firstOrNull { it.key == channel.key }
@@ -405,7 +407,8 @@ fun LiveTvGuideScreen(
             }
             val needed = archiveChannelsForViewport(visible, window.first, window.second, LiveTvClock.nowMs(), cached)
             for (channel in needed) {
-                val history = LiveTvRepository.channelSchedule(channel.key, window.first, window.second)
+                val history = LiveTvRepository.channelSchedule(channel.key, window.first - guideShift, window.second - guideShift)
+                    .shiftedBy(guideShift)
                 val current = LiveTvRepository.channels.value.firstOrNull { it.key == channel.key }
                 if (current?.stalker?.sourceIdentity == channel.stalker?.sourceIdentity && LiveTvRepository.isCurrentStalkerChannel(channel)) {
                     archivePrograms = archivePrograms + (channel.key to mergeGuideArchiveRows(archivePrograms[channel.key].orEmpty(), history))
@@ -898,10 +901,14 @@ private fun GuideShowResults(
     val tokens = MaterialTheme.nuvio
     val byKey = remember(channels) { channels.associateBy { it.key } }
     val q = query.trim()
-    val results by produceState<List<Pair<String, EpgProgram>>?>(null, q, byKey, fromMs / HOUR_MS, generation) {
+    val guideShift = rememberGuideShiftMs()
+    val results by produceState<List<Pair<String, EpgProgram>>?>(null, q, byKey, fromMs / HOUR_MS, generation, guideShift) {
         if (q.length < 3) { value = emptyList(); return@produceState }
         delay(250) // typing
-        value = runCatching { LiveTvRepository.titleAirings(q, byKey.keys, fromMs, toMs) }.getOrDefault(emptyList())
+        value = runCatching {
+            LiveTvRepository.titleAirings(q, byKey.keys, fromMs - guideShift, toMs - guideShift)
+                .map { (key, program) -> key to program.shiftedBy(guideShift) }
+        }.getOrDefault(emptyList())
     }
     val list = results
     when {
@@ -999,9 +1006,10 @@ internal fun ProgramDetailsDialog(
     fun openPick(c: com.nuvio.app.features.livetv.data.TitleMatchFixes.Candidate) {
         onOpenTitle?.invoke(if (c.series) "series" else "movie", c.tmdbId, c.name)
     }
+    val guideShift = rememberGuideShiftMs()
     LaunchedEffect(channel.key, program) {
         if (!fromSchedule) {
-            optionalGuideDetails { LiveTvRepository.programDetails(channel.key, program.startMs) }
+            optionalGuideDetails { LiveTvRepository.programDetails(channel.key, program.startMs - guideShift)?.shiftedBy(guideShift) }
                 ?.takeIf { program.matchesGuideAiring(it) }?.let { full = it }
         }
     }
@@ -1068,7 +1076,7 @@ internal fun ProgramDetailsDialog(
                     selected = scheduled,
                     onClick = {
                         if (scheduled) LiveTvRecordingScheduler.cancel(channel.key, program.startMs)
-                        else NuvioToastController.show(LiveTvRecordingScheduler.add(channel, full))
+                        else NuvioToastController.show(LiveTvRecordingScheduler.add(channel, full, guideStartMs = full.startMs - guideShift))
                         onDismiss()
                     },
                 )
@@ -1078,7 +1086,7 @@ internal fun ProgramDetailsDialog(
                     selected = series != null,
                     onClick = {
                         if (series != null) LiveTvRecordingScheduler.removeSeries(series.id)
-                        else NuvioToastController.show(LiveTvRecordingScheduler.addSeries(channel, full))
+                        else NuvioToastController.show(LiveTvRecordingScheduler.addSeries(channel, full, guideStartMs = full.startMs - guideShift))
                         onDismiss()
                     },
                 )
@@ -1087,7 +1095,7 @@ internal fun ProgramDetailsDialog(
                     label = stringResource(Res.string.livetv_rec_series_new_only),
                     selected = false,
                     onClick = {
-                        NuvioToastController.show(LiveTvRecordingScheduler.addSeries(channel, full, newOnly = true))
+                        NuvioToastController.show(LiveTvRecordingScheduler.addSeries(channel, full, newOnly = true, guideStartMs = full.startMs - guideShift))
                         onDismiss()
                     },
                 )

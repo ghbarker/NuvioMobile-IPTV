@@ -934,9 +934,10 @@ private fun HeaderButton(a: HeaderAction, modifier: Modifier = Modifier) {
 @Composable
 internal fun visibleListing(channel: String, now: Long, generation: Int): NowNext? {
     val owner by LiveTvPreferences.activeProfile.collectAsStateWithLifecycle()
+    val guideShift = rememberGuideShiftMs()
     return androidx.compose.runtime.key(owner, channel, generation) {
-        val entry by produceState<NowNext?>(null, now) {
-            value = LiveTvRepository.displayedNowNext(listOf(channel), now)[channel]
+        val entry by produceState<NowNext?>(null, now, guideShift) {
+            value = shownNowNext(listOf(channel), now, guideShift)[channel]
         }
         entry
     }
