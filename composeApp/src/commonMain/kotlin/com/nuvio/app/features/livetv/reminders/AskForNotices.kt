@@ -12,10 +12,14 @@ private val scope = MainScope()
 
 /**
  * A reminder or a recording was just set: without the notification permission (Android 13 and up)
- * nothing about it would ever show, so ask, and say so when it's refused.
+ * nothing about it would ever show, so ask, and say so when it's refused. [onRefused] closes
+ * whatever is open over the app, which would otherwise cover that message.
  */
-internal fun askForNotices() {
+internal fun askForNotices(onRefused: () -> Unit = {}) {
     GameAlerts.askForNotifications { allowed ->
-        if (!allowed) scope.launch { NuvioToastController.show(getString(Res.string.livetv_notices_off)) }
+        if (!allowed) scope.launch {
+            onRefused()
+            NuvioToastController.show(getString(Res.string.livetv_notices_off))
+        }
     }
 }

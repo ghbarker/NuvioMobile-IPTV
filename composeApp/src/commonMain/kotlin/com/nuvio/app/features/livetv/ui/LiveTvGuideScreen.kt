@@ -1060,7 +1060,7 @@ internal fun ProgramDetailsDialog(
                         selected = reminded,
                         onClick = {
                             LiveTvReminders.start()
-                            if (LiveTvReminders.toggle(Reminder(channel.key, channel.name, full.title, program.startMs))) askForNotices()
+                            if (LiveTvReminders.toggle(Reminder(channel.key, channel.name, full.title, program.startMs))) askForNotices(onRefused = onDismiss)
                         },
                     )
                 }
