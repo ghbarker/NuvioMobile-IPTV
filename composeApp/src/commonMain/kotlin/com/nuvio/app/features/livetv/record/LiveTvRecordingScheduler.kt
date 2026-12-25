@@ -133,6 +133,22 @@ internal object LiveTvRecordingScheduler {
     }
 
     /** Extra time for an episode of series [seriesId]: its own times, else the Recordings setting. */
+    /**
+     * [running] is an earlier show that holds [next]'s channel. If it only holds it for the extra
+     * time after its own end, it ends when [next] needs the channel, and never before its own
+     * show is over. Any other stop time is left alone. Returns the new stop time, or null if
+     * nothing changed.
+     */
+    private fun giveWay(running: LiveTvRecording, next: RecordingSchedule): Long? {
+        if (running.fromCatchup || running.programStopMs <= 0L || running.programStartMs >= next.startMs) return null
+        val extra = running.stopAtMs - running.programStopMs
+        if (extra != paddingFor(running.seriesId).second && extra != next.post) return null
+        val needed = maxOf(running.programStopMs, next.startMs, LiveTvClock.nowMs())
+        if (needed >= running.stopAtMs) return null
+        LiveTvRecorder.extend(running.id, needed)
+        return needed
+    }
+
     private fun paddingFor(seriesId: String?): Pair<Long, Long> {
         val (defPre, defPost) = padding()
         val rule = seriesId?.let { id -> _series.value.firstOrNull { it.id == id } }
@@ -391,7 +407,10 @@ internal object LiveTvRecordingScheduler {
             // scheduled recording does.
             val active = LiveTvRecorder.activeFor(channel.key)
             if (active != null && active.programStartMs != program.startMs) {
-                val retryAt = minOf(program.stopMs, maxOf(active.stopAtMs, now + QUEUE_WAIT_MS))
+                val shortened = giveWay(active, s)
+                val retryAt = minOf(program.stopMs,
+                    if (shortened != null) maxOf(shortened, now) + AFTER_STOP_MS
+                    else maxOf(active.stopAtMs, now + QUEUE_WAIT_MS))
                 val whenText = com.nuvio.app.core.format.formatLocalDateTime(program.startMs)
                 return s.copy(nextTryMs = retryAt) to LiveTvRecorder.text("Set to record \"$title\" ($whenText)") {
                     getString(Res.string.livetv_rec_schedule_set, title, whenText)
@@ -835,7 +854,8 @@ internal object LiveTvRecordingScheduler {
                     // using it. Keep this one and try again while it can still be recorded.
                     val retry = if (recording.isRecording && recording.programStartMs != s.startMs) {
                         // Just after it stops, not at that moment: it is still closing then.
-                        val retryAt = minOf(s.stopMs, maxOf(recording.stopAtMs, LiveTvClock.nowMs()) + AFTER_STOP_MS)
+                        val stopAt = giveWay(recording, s) ?: recording.stopAtMs
+                        val retryAt = minOf(s.stopMs, maxOf(stopAt, LiveTvClock.nowMs()) + AFTER_STOP_MS)
                         s.copy(nextTryMs = retryAt)
                     } else null
                     _schedules.value = _schedules.value.mapNotNull { if (it == pending) retry else it }
