@@ -37,3 +37,4 @@ too. Typing in the box uses the box instead and leaves this file alone.
 - Home's Live TV rows have a switch to hide channel numbers (the row's own options).
 - Settings › Downloads has a switch to hide Download in the ⋮ menu on movie and show pages.
 - Playback › Up Next: "Are You Still Watching?" now always shows. It is greyed out, with a note, while Auto-play Next Episode is off.
+- Sports: leagues like FIBA, EuroLeague and Liga ACB no longer go missing from the league lists, or show without a name in Following, when the page opens quickly.
