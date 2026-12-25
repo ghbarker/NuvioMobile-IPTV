@@ -9,8 +9,6 @@ uses the box instead and leaves this file alone.
 -->
 
 ## Live TV
-- A failed update no longer replaces your saved channel list with a broken one (bArKEr).
-- If a different account signs in on this phone, the app asks before syncing instead of mixing the two setups. Please try it if two people share a device.
 
 ## Recordings
 
@@ -19,9 +17,9 @@ uses the box instead and leaves this file alone.
 
 
 ## Sports
-- Pick Your Teams lists every league, including the ones without teams: Boxing, UFC, Formula 1, MotoGP, Darts, Snooker, WWE and more (Discord #254, #256). Pressing and holding a league in Edit League List can now follow it. To test: follow and unfollow Boxing from both places, and search for a team.
+- Fixed: Sports no longer says it couldn't reach the scores service when only one league has a problem (ESPN dropped rugby's Nations Championship). A league that fails is also asked less often. Please leave Sports open for a while and check that the red message stays away, and that it does appear after a few minutes offline.
 
 ## Other
-- Fixed: On Demand on the phone couldn't download its genre list, so sorting movies and shows into genres could be slow or incomplete. Please open On Demand and check that genres fill in.
-- On Demand keeps your saved titles and categories when the provider sends a bad reply (bArKEr).
-- Music add-ons now play on the phone's speaker and Bluetooth instead of falling back to YouTube (bArKEr). A song an add-on doesn't have can take up to 6 seconds to start.
+- Fixed: a stray \ showed in front of apostrophes and quote marks in some texts, in every language.
+- Playback › Up Next: "Are You Still Watching?" now always shows. It is greyed out, with a note, while Auto-play Next Episode is off.
+- Sports: leagues like FIBA, EuroLeague and Liga ACB no longer go missing from the league lists, or show without a name in Following, when the page opens quickly.
