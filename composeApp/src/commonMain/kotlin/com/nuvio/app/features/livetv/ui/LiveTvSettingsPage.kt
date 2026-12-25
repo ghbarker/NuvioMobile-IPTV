@@ -16,6 +16,7 @@ import nuvio.composeapp.generated.resources.livetv_24_hour_clock
 import nuvio.composeapp.generated.resources.livetv_24_hour_clock_description
 
 import androidx.compose.foundation.rememberScrollState
+import com.nuvio.app.features.livetv.record.hevcSkipReasonResource
 import com.nuvio.app.features.livetv.record.RecordingOptimizationPlatform
 import nuvio.composeapp.generated.resources.livetv_rec_optimization
 import nuvio.composeapp.generated.resources.livetv_rec_optimization_description
@@ -1715,7 +1716,9 @@ internal fun LiveTvSettingsBody(
             SettingsGroup(isTablet = isTablet) {
                 SettingsNavigationRow(
                     title = stringResource(Res.string.livetv_rec_optimization),
-                    description = conversionUnavailable ?: stringResource(Res.string.livetv_rec_optimization_description),
+                    // The platform answers with a reason code; show its wording.
+                    description = conversionUnavailable?.let { code -> hevcSkipReasonResource(code)?.let { stringResource(it) } ?: code }
+                        ?: stringResource(Res.string.livetv_rec_optimization_description),
                     isTablet = isTablet,
                     trailingContent = { ValueLabel(if (settings.recordingOptimization == "HEVC") "HEVC" else stringResource(Res.string.livetv_rec_optimization_off)) },
                     onClick = { dialog = LiveDialog.RecordOptimization },
