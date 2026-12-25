@@ -42,6 +42,38 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Faster, sturdier Gradle
+        shell: bash
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/speed.gradle <<'GRADLE'
+          // Google's copy of Maven Central is asked first: Maven Central itself refuses busy runners (429).
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { s ->
+              s.pluginManagement.repositories { maven { url = mirror } }
+              s.dependencyResolutionManagement.repositories { maven { url = mirror } }
+          }
+          def starts = new java.util.concurrent.ConcurrentHashMap()
+          gradle.addListener(new TaskExecutionListener() {
+              void beforeExecute(Task t) { starts[t.path] = System.currentTimeMillis() }
+              void afterExecute(Task t, TaskState s) {
+                  def secs = (System.currentTimeMillis() - starts[t.path]).intdiv(1000)
+                  if (secs >= 20) println "TIMING ${secs}s ${t.path}"
+              }
+          })
+          allprojects {
+              tasks.configureEach { t ->
+                  if (t.name.startsWith('compile') && t.name.endsWith('Kotlin') && t.hasProperty('compilerOptions')) {
+                      t.compilerOptions.freeCompilerArgs.add('-Xbackend-threads=0')
+                  }
+                  if (t instanceof Test) {
+                      t.maxParallelForks = 3
+                      t.systemProperty 'robolectric.dependency.repo.url', mirror
+                  }
+              }
+          }
+          GRADLE
+
       - name: Write app keys
         uses: ./.github/actions/app-keys
         with:
@@ -65,8 +97,8 @@ jobs:
           chmod +x gradlew
           # Fit the build into the runner's memory (the project's own settings ask for 12 GB + 8 GB).
           sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6144M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m/; s/^kotlin\.daemon\.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx5120M/' gradle.properties
-          echo 'org.gradle.workers.max=3' >> gradle.properties
-          ./gradlew :composeApp:compileAndroidMain :composeApp:testAndroidHostTest \
+          echo 'org.gradle.workers.max=4' >> gradle.properties
+          ./gradlew :composeApp:compileAndroidMain :composeApp:testAndroidHostTest --parallel \
             --tests 'com.nuvio.app.features.livetv.*' --tests 'com.nuvio.app.features.downloads.*' --tests '*RootTabHostTest*' --tests '*TraktAuthFlow*' --tests '*Simkl*' \
             -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
 
