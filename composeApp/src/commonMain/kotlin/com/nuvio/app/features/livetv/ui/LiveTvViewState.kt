@@ -139,8 +139,11 @@ internal object LiveTvViewState {
         val lockedIds = HashSet<String>()
         val lockedTitles = LinkedHashMap<String, String>()
         if (parental) {
+            // Lock state comes from all of the playlist's channels.
             val seenGroups = HashSet<String>()
-            shown.forEach { c -> if (seenGroups.add(c.groupId) && locked(c.groupId, c.group)) { lockedIds += c.groupId; lockedTitles[c.groupId] = c.group } }
+            ownChannels.forEach { c -> if (seenGroups.add(c.groupId) && locked(c.groupId, c.group)) lockedIds += c.groupId }
+            // The locked rows listed are the ones with something in them.
+            shown.forEach { c -> if (c.groupId in lockedIds && c.groupId !in lockedTitles) lockedTitles[c.groupId] = c.group }
         }
         user.customGroups.forEach { g -> if (g.id !in user.hiddenGroups && locked(g.id, g.name)) { lockedIds += g.id; lockedTitles[g.id] = g.name } }
         val visible = if (lockedIds.isEmpty()) shown else shown.filterOrSame { it.groupId !in lockedIds }
