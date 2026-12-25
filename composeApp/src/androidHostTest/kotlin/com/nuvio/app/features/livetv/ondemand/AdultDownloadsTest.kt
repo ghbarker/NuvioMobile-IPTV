@@ -42,20 +42,20 @@ class AdultDownloadsTest {
             every { OnDemandStore.item("list", VodKind.SERIES, "3") } returns found
             every { OnDemandStore.isAdult(found) } returns true
             fun shown(item: DownloadItem) = downloadShownTo(item, LiveUserState(), pinEnabled = true, lockAdult = true)
-            assertFalse(shown(download("iptv:movie:list:1")))
-            assertFalse(shown(download("iptv:series:list:3:1:2").copy(seasonNumber = 1, episodeNumber = 2)))
-            assertTrue(shown(download("iptv:movie:list:2")))
+            assertFalse(shown(download("${OnDemandPlayback.PROVIDER_ID}:movie:list:1")))
+            assertFalse(shown(download("${OnDemandPlayback.PROVIDER_ID}:series:list:3:1:2").copy(seasonNumber = 1, episodeNumber = 2)))
+            assertTrue(shown(download("${OnDemandPlayback.PROVIDER_ID}:movie:list:2")))
         } finally {
             unmockkObject(OnDemandStore)
         }
     }
 
     @Test fun anAdultDownloadIsOnlyHiddenWhereAdultContentIsLocked() {
-        AdultDownloads.note("iptv:movie:list:1", adult = true)
+        AdultDownloads.note("${OnDemandPlayback.PROVIDER_ID}:movie:list:1", adult = true)
         AdultDownloads.forget() // as after a restart
-        val adult = download("iptv:movie:list:1")
+        val adult = download("${OnDemandPlayback.PROVIDER_ID}:movie:list:1")
         assertFalse(downloadShownTo(adult, LiveUserState(), pinEnabled = true, lockAdult = true))
         assertTrue(downloadShownTo(adult, LiveUserState(), pinEnabled = false, lockAdult = false))
-        assertTrue(downloadShownTo(download("iptv:movie:list:2"), LiveUserState(), pinEnabled = true, lockAdult = true))
+        assertTrue(downloadShownTo(download("${OnDemandPlayback.PROVIDER_ID}:movie:list:2"), LiveUserState(), pinEnabled = true, lockAdult = true))
     }
 }
