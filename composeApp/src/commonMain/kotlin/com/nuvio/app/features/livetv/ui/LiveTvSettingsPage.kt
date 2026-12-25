@@ -1892,7 +1892,8 @@ internal fun LiveTvSettingsBody(
                     icon = Icons.Filled.FileUpload,
                     isTablet = isTablet,
                     enabled = !fileBusy,
-                    onClick = { withLogins { pickExportFile() } },
+                    // With a PIN set it is asked for, as for the other parental settings.
+                    onClick = { if (ParentalControls.enabled(settings)) dialog = LiveDialog.PinThen { pickExportFile() } else pickExportFile() },
                 )
                 // Automatic backups sync saved before a change that could take something out.
                 val autoBackups = remember(fileBusy, dialog) { com.nuvio.app.features.livetv.data.LiveTvAutoBackups.list() }
