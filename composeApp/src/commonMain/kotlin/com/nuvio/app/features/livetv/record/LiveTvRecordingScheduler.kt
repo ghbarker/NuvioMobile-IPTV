@@ -847,8 +847,10 @@ internal object LiveTvRecordingScheduler {
                 }
                 if (!started) { LiveTvRecorder.stopServiceIfIdle(); return@launch }
                 if (!matchKeyword) markSeen(s)
-                // A start that failed has already said so: don't replace that notice.
-                if (!failed) RecordingNotices.show(LiveTvRecorder.text("Recording \"${s.title}\" on ${channel.name}") { getString(Res.string.livetv_rec_schedule_recording_on, s.title, channel.name) })
+                // A start that failed has already said so: don't replace that notice, and don't stay
+                // on screen as "recording" for it.
+                if (failed) LiveTvRecorder.stopServiceIfIdle()
+                else RecordingNotices.show(LiveTvRecorder.text("Recording \"${s.title}\" on ${channel.name}") { getString(Res.string.livetv_rec_schedule_recording_on, s.title, channel.name) })
                 if (_repeats.value.any { it.id == s.seriesId }) expandRepeats()
                 return@launch
             }
@@ -961,6 +963,8 @@ internal object LiveTvRecordingScheduler {
                     save()
                     arm(wait)
                 }
+                LiveTvRecorder.stopServiceIfIdle()
+            } else if (started.status == RecordingStatus.FAILED) {
                 LiveTvRecorder.stopServiceIfIdle()
             }
         }

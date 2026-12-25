@@ -92,6 +92,8 @@ class RecordingQueueAndKeepTest {
 
         LiveTvRecordingScheduler.fire("broken")
 
+        // The service the alarm started doesn't stay up with nothing to record.
+        verify(timeout = 5_000) { LiveTvRecorder.stopServiceIfIdle() }
         verify(timeout = 5_000) { LiveTvFiles.writeSmall(any(), any(), any()) }
         Thread.sleep(500)
         assertEquals(emptyList(), schedules.value)
