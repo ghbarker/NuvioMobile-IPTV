@@ -64,4 +64,19 @@ class DeleteGroupTest {
             assertFalse(view.sections.any { it.group.id == group })
         }
     }
+
+    @Test fun deletingALockedGroupDropsItsLockOnceNoProfileHasIt() {
+        val first = store()
+        val group = first.createCustomGroup("Mine")
+        first.setGroupLocked(group, true)
+        first.setGroupLocked("News", true)
+        first.copyProfileChoices(1, 2)
+
+        first.deleteCustomGroup(group)
+        assertEquals(setOf(group, "News"), store().currentUserState().lockedGroups) // the second profile still has it
+
+        first.onProfileChanged(2)
+        first.deleteCustomGroup(group)
+        assertEquals(setOf("News"), store().currentUserState().lockedGroups)
+    }
 }
