@@ -727,7 +727,8 @@ internal object LiveTvRecordingScheduler {
 
     /**
      * Series episodes still waiting whose time now holds something else in the guide, while the
-     * same episode is listed at another time (the TV app's rule). An old time with no listing at
+     * same episode is listed at another time (the TV app's rule), or whose time now holds a
+     * different episode of the show, so that one can be set there. An old time with no listing at
      * all is left alone: the guide may be incomplete.
      */
     internal fun movedAirings(
@@ -735,12 +736,14 @@ internal object LiveTvRecordingScheduler {
     ): List<RecordingSchedule> = schedules.filter { s ->
         val ep = RecordingRules.episodeKey(s.episode)
         s.seriesId == rule.id && ep != null && s.channel.key == rule.channel.key && s.startMs > now &&
-            s.attempts == 0 && s.nextTryMs == 0L &&
-            airings.none { it.startMs == s.startMs } &&
-            listings.any { it.startMs <= s.startMs && s.startMs < it.stopMs } &&
-            airings.any {
-                it.startMs > now && RecordingRules.episodeKey(it.episode) == ep &&
-                    (!rule.newOnly || RecordingRules.isNewTitle(it.title))
+            s.attempts == 0 && s.nextTryMs == 0L && run {
+                val here = airings.filter { it.startMs == s.startMs }
+                if (here.isNotEmpty()) here.all { airing -> RecordingRules.episodeKey(airing.episode).let { it != null && it != ep } }
+                else listings.any { it.startMs <= s.startMs && s.startMs < it.stopMs } &&
+                    airings.any {
+                        it.startMs > now && RecordingRules.episodeKey(it.episode) == ep &&
+                            (!rule.newOnly || RecordingRules.isNewTitle(it.title))
+                    }
             }
     }
 

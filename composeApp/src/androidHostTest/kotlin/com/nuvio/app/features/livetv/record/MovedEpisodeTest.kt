@@ -15,6 +15,16 @@ class MovedEpisodeTest {
         assertEquals(listOf(old), LiveTvRecordingScheduler.movedAirings(listOf(old), rule, listOf(show(10_000, "News"), moved), listOf(moved), 0))
     }
 
+    @Test fun aDifferentEpisodeInItsPlaceTakesTheTime() {
+        val other = show(10_000).copy(episode = "S01E03")
+        assertEquals(listOf(old), LiveTvRecordingScheduler.movedAirings(listOf(old), rule, listOf(other), listOf(other), 0))
+        // Not when the episode is still listed there too, or the listing has no number.
+        val both = listOf(show(10_000), other)
+        assertEquals(emptyList(), LiveTvRecordingScheduler.movedAirings(listOf(old), rule, both, both, 0))
+        val unnumbered = listOf(show(10_000).copy(episode = null))
+        assertEquals(emptyList(), LiveTvRecordingScheduler.movedAirings(listOf(old), rule, unnumbered, unnumbered, 0))
+    }
+
     @Test fun itStaysWhenStillListedOrWhenTheGuideHasNothingThere() {
         val later = show(40_000)
         val kept = listOf(show(10_000), later)
