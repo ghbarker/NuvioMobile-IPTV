@@ -70,7 +70,7 @@ internal fun downloadShownTo(
     pinEnabled: Boolean,
     lockAdult: Boolean = pinEnabled && LiveTvPreferences.currentSettings().lockAdultContent,
 ): Boolean {
-    if (lockAdult && (item.playlistSource?.adult == true || item.videoId in AdultDownloads.all())) return false
+    if (lockAdult && AdultDownloads.isAdult(item)) return false
     val category = item.vodCategory ?: item.playlistSource?.categoryUid
     val playlist = category?.split(':', limit = 3)?.getOrNull(1)
         ?: item.videoId.takeIf { it.startsWith("${OnDemandPlayback.PROVIDER_ID}:") }

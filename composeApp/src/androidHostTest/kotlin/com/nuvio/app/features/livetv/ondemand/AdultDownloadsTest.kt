@@ -6,6 +6,10 @@ import com.nuvio.app.features.downloads.DownloadStatus
 import com.nuvio.app.features.livetv.data.LiveTvDirs
 import com.nuvio.app.features.livetv.data.LiveTvFiles
 import com.nuvio.app.features.livetv.model.LiveUserState
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
 import org.junit.Before
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -28,6 +32,23 @@ class AdultDownloadsTest {
         fileName = "a.mp4", status = DownloadStatus.Completed, createdAtEpochMs = 1, updatedAtEpochMs = 1,
         vodCategory = "movie:list:7",
     )
+
+    @Test fun aDownloadTheListDoesNotHaveIsLookedUpInTheCatalog() {
+        mockkObject(OnDemandStore)
+        try {
+            val found = mockk<VodItem>()
+            every { OnDemandStore.item(any(), any(), any()) } returns null
+            every { OnDemandStore.item("list", VodKind.MOVIE, "1") } returns found
+            every { OnDemandStore.item("list", VodKind.SERIES, "3") } returns found
+            every { OnDemandStore.isAdult(found) } returns true
+            fun shown(item: DownloadItem) = downloadShownTo(item, LiveUserState(), pinEnabled = true, lockAdult = true)
+            assertFalse(shown(download("iptv:movie:list:1")))
+            assertFalse(shown(download("iptv:series:list:3:1:2").copy(seasonNumber = 1, episodeNumber = 2)))
+            assertTrue(shown(download("iptv:movie:list:2")))
+        } finally {
+            unmockkObject(OnDemandStore)
+        }
+    }
 
     @Test fun anAdultDownloadIsOnlyHiddenWhereAdultContentIsLocked() {
         AdultDownloads.note("iptv:movie:list:1", adult = true)
