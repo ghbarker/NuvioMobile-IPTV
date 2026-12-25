@@ -10,21 +10,7 @@ too. Typing in the box uses the box instead and leaves this file alone.
 -->
 
 ## New
-- Move several channels or groups at once: long-press to select them in Manage, then drag
-- Each Xtream playlist has its own Stream format
-- Pick Your Teams has every league, including Boxing, UFC, Formula 1, MotoGP, Darts and WWE
-- New switches to hide Download in the ⋮ menu and the channel numbers on Home's Live TV rows
-- "Are You Still Watching?" always shows in settings, greyed out while auto-play is off
-- If a different account signs in, the app asks before syncing
 
 ## Fixed
-- Sports showed a scores error when only one league had a problem
-- The Sports settings button closed the app in English and French
-- NuTube downloads failed for some videos, including kids' videos
-- Music add-ons fell back to YouTube on the phone's speaker and Bluetooth
-- On Demand couldn't download its genre list
-- A failed update could replace your saved channels or On Demand titles
-- Stray \ marks in some texts
 
 ## Thanks
-- bArKEr
