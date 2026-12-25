@@ -56,7 +56,8 @@ internal fun dayLongTimeChoices(
 ): List<String> = listOf(
     timeSpanText(startMs, stopMs, clock, day),
     weekday(startMs) + " " + clock(startMs) + " – " + weekday(stopMs) + " " + clock(stopMs),
-    clock(startMs) + " – " + weekday(stopMs),
+    // The start alone, as other narrow blocks show: a part of the end would read as cut off.
+    clock(startMs),
 )
 
 /** The first of [choices] that [fits]; the last, shortest one when none does. */
