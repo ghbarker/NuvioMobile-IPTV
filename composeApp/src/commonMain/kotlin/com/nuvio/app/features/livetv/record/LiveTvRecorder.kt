@@ -59,6 +59,7 @@ import nuvio.composeapp.generated.resources.livetv_rec_problem_link_unresolved
 import nuvio.composeapp.generated.resources.livetv_rec_problem_metadata_unfinalized
 import nuvio.composeapp.generated.resources.livetv_rec_problem_metadata_unprepared
 import nuvio.composeapp.generated.resources.livetv_rec_problem_no_video
+import nuvio.composeapp.generated.resources.livetv_rec_problem_no_answer
 import nuvio.composeapp.generated.resources.livetv_rec_problem_not_available
 import nuvio.composeapp.generated.resources.livetv_rec_problem_nothing_recorded
 import nuvio.composeapp.generated.resources.livetv_rec_problem_provider_disconnected
@@ -675,9 +676,17 @@ internal object LiveTvRecorder {
         // What's in the file so far is thrown away when the next download starts (a catch-up HLS
         // replay that sent nothing but a cut-off piece, before switching to its TS link).
         var discardFile = false
+        // A live recording keeps asking until its end when the channel doesn't answer at first.
+        suspend fun <T> firstAnswer(ask: suspend () -> T): T = askUntilAnswered(
+            keepTrying = { waitMs -> !finite && scope.isActive && !stopping(rec.id) && LiveTvClock.nowMs() + waitMs < currentStop(rec.id) },
+            onNoAnswer = { e ->
+                rec = noteProblem(rec, getString(Res.string.livetv_rec_problem_no_answer, e.message ?: getString(Res.string.livetv_rec_problem_unknown_error)))
+            },
+            ask = ask,
+        )
         try {
             RecordingDocumentCapturePlatform.check(rec.dir)
-            refresh?.invoke()?.let { url = it.url; hdrs = withUserAgent(it.headers); mediaPolicy = it.mediaPolicy; resolvedStreamType = it.streamType }
+            refresh?.let { lookUp -> firstAnswer { lookUp() } }?.let { url = it.url; hdrs = withUserAgent(it.headers); mediaPolicy = it.mediaPolicy; resolvedStreamType = it.streamType }
             check(!StalkerGateway.isLocator(url)) { text("The provider link could not be resolved.") { getString(Res.string.livetv_rec_problem_link_unresolved) } }
             val isHls = looksHls(url) || resolvedStreamType == "hls"
             var hls = isHls
@@ -686,7 +695,8 @@ internal object LiveTvRecorder {
             val tsLink = if (finite && isHls) links.firstOrNull { !looksHls(it) && it.contains("/timeshift/") } else null
             if (hls) {
                 val hlsOutcome = try {
-                    recordHls(rec, url, hdrs, finite, canGiveUp = tsLink != null, refresh = refresh, initialMediaPolicy = mediaPolicy) { secs, size -> rec = progress(rec, secs, size) }
+                    recordHls(rec, url, hdrs, finite, canGiveUp = tsLink != null, refresh = refresh, initialMediaPolicy = mediaPolicy,
+                        firstRead = { read -> firstAnswer(read) }) { secs, size -> rec = progress(rec, secs, size) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -795,7 +805,7 @@ internal object LiveTvRecorder {
                         if (finite && links.isNotEmpty()) url = links.removeFirst()
                     } catch (e: Exception) {
                         recordedMs += LiveTvClock.nowMs() - segmentStart
-                        problem = if (refresh != null) getString(Res.string.livetv_rec_problem_provider_disconnected) + getString(Res.string.livetv_rec_problem_reconnected) else getString(Res.string.livetv_rec_problem_connection_dropped, e.message ?: getString(Res.string.livetv_rec_problem_unknown_error)) + getString(Res.string.livetv_rec_problem_reconnected)
+                        problem = interruptedNote(path, e, portal = refresh != null)
                         problemCode = if (refresh != null) null else RecordingProblemCode.OFFLINE
                         rec = noteProblem(rec, problem)
                     }
@@ -877,6 +887,15 @@ internal object LiveTvRecorder {
 
     private fun currentStop(id: String): Long = _recordings.value.firstOrNull { it.id == id }?.stopAtMs ?: 0L
 
+    /** What to say after a failure: nothing saved yet means the channel never answered, not a drop. */
+    private suspend fun interruptedNote(path: String, e: Exception, portal: Boolean): String {
+        val why = e.message ?: getString(Res.string.livetv_rec_problem_unknown_error)
+        if (RecordingPlatform.fileSize(path) <= 0L) return getString(Res.string.livetv_rec_problem_no_answer, why)
+        val cut = if (portal) getString(Res.string.livetv_rec_problem_provider_disconnected)
+            else getString(Res.string.livetv_rec_problem_connection_dropped, why)
+        return cut + getString(Res.string.livetv_rec_problem_reconnected)
+    }
+
     /** Shows what's going wrong while it's still recording (Recordings shows it under the title). */
     private fun noteProblem(rec: LiveTvRecording, problem: String?): LiveTvRecording {
         val latest = _recordings.value.firstOrNull { it.id == rec.id } ?: rec
@@ -915,6 +934,7 @@ internal object LiveTvRecorder {
         refresh: (suspend () -> LivePlayRequest)? = null,
         initialMediaPolicy: com.nuvio.app.features.livetv.stalker.StalkerMediaPolicy? = null,
         initialPlaylist: Pair<String, String>? = null,
+        firstRead: suspend (suspend () -> Pair<String, String>) -> Pair<String, String> = { it() },
         onProgress: (Double, Long) -> Unit,
     ): Pair<String?, RecordingProblemCode?> {
         val began = LiveTvClock.nowMs()
@@ -928,7 +948,7 @@ internal object LiveTvRecorder {
             RecordingDocumentCapturePlatform.check(rec.dir)
             return RecordingPlatform.fetchTextAt(mediaUrl, hdrs, mediaPolicy)
         }
-        var text = (initialPlaylist ?: checkedPlaylist()).let { (t, at) -> mediaUrl = at; t }
+        var text = (initialPlaylist ?: firstRead { checkedPlaylist() }).let { (t, at) -> mediaUrl = at; t }
         if (!text.removePrefix("\uFEFF").trimStart().startsWith("#EXTM3U")) return getString(Res.string.livetv_rec_problem_invalid_playlist) to null
         if (STREAM_INF.containsMatchIn(text)) {
             mediaUrl = resolve(mediaUrl, pickVariant(text) ?: return getString(Res.string.livetv_rec_problem_stream_unreadable) to null)
@@ -1046,7 +1066,7 @@ internal object LiveTvRecorder {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                problem = if (refresh != null) getString(Res.string.livetv_rec_problem_provider_disconnected) + getString(Res.string.livetv_rec_problem_reconnected) else getString(Res.string.livetv_rec_problem_connection_dropped, e.message ?: getString(Res.string.livetv_rec_problem_unknown_error)) + getString(Res.string.livetv_rec_problem_reconnected)
+                problem = interruptedNote(path, e, portal = refresh != null)
                 problemCode = if (refresh != null) null else RecordingProblemCode.OFFLINE
                 if (refresh != null) refreshNeeded = true
                 // A live channel's list moves on while it's away, so it starts again at the newest
