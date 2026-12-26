@@ -98,7 +98,7 @@ jobs:
           # Fit the build into the runner's memory (the project's own settings ask for 12 GB + 8 GB).
           sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6144M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m/; s/^kotlin\.daemon\.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx5120M/' gradle.properties
           echo 'org.gradle.workers.max=4' >> gradle.properties
-          ./gradlew :mobile-media:testDebugUnitTest :composeApp:compileAndroidMain --parallel -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
+          ./gradlew :mobile-media:testDebugUnitTest :composeApp:compileAndroidMain --parallel --no-configuration-cache -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
 
       - name: List compile tasks (on failure)
         if: failure()
