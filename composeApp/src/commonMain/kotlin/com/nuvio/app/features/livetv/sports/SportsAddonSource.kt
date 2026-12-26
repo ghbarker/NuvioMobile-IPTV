@@ -44,6 +44,8 @@ internal object SportsAddonSource {
         val vodAddons: List<String> = emptyList(),
         /** Nuvio Live Sports (replays of most games) isn't installed at all, not even switched off. */
         val suggestNuvioSports: Boolean = false,
+        /** The add-ons that were asked, as they appear in a stream's key (null: not known). */
+        val asked: Set<String>? = null,
     )
 
     /** One game as an addon lists it. */
@@ -90,11 +92,12 @@ internal object SportsAddonSource {
         val vodAddons = installed.filter { a -> a.manifest?.catalogs.orEmpty().any { isVodCatalog(it) && usableForVod(it) } }
             .map { it.displayTitle }.distinct()
         val suggest = AddonRepository.uiState.value.addons.none { isNuvioSports(it.manifest?.id.orEmpty(), it.manifestUrl) }
+        val asked = installed.mapTo(HashSet()) { addonKey(it.manifestUrl) }
         val parts = arrayOfNulls<Found>(installed.size)
         val lock = Mutex()
         fun soFar(): Found {
             val done = parts.filterNotNull()
-            return Found(done.flatMap { it.live }, done.flatMap { it.vod }, vodAddons, suggestNuvioSports = suggest)
+            return Found(done.flatMap { it.live }, done.flatMap { it.vod }, vodAddons, suggestNuvioSports = suggest, asked = asked)
         }
         installed.mapIndexed { i, a ->
             async {
@@ -517,7 +520,7 @@ internal object SportsAddonSource {
     }
 
     private fun channelFor(g: AddonGame, s: AddonStream, index: Int, name: String): LiveChannel = LiveChannel(
-        key = "addon:" + g.addon.manifestUrl.hashCode().toUInt().toString(16) + ":" + g.id + ":" + index,
+        key = "addon:" + addonKey(g.addon.manifestUrl) + ":" + g.id + ":" + index,
         sourceId = SOURCE_ID,
         sourceName = g.addon.displayTitle,
         name = name,
@@ -532,6 +535,8 @@ internal object SportsAddonSource {
     )
 
     const val SOURCE_ID = "addon:sports"
+
+    private fun addonKey(manifestUrl: String) = manifestUrl.hashCode().toUInt().toString(16)
 
     /** Recommended when a finished game has no replays and you don't have it. */
     const val NUVIO_SPORTS_NAME = "Nuvio Live Sports"

@@ -67,6 +67,14 @@ class SportsAddonRetryTest {
     }
 
     @Test
+    fun anAddonThatWasRemovedOrSwitchedOffLosesItsStreams() {
+        val earlier = listOf(stream("a", 0, "quiet"), stream("b", 0, "removed"))
+        assertEquals(listOf("quiet"), SportsAddonRetry.merge(earlier, emptyList(), setOf("a")).map { it.channel.url })
+        assertTrue(SportsAddonRetry.merge(earlier, emptyList(), emptySet()).isEmpty())
+        assertEquals(earlier, SportsAddonRetry.merge(earlier, emptyList(), null))
+    }
+
+    @Test
     fun linksToWebPagesAreNotStreams() {
         val base = "https://sports.example.invalid"
         for (page in listOf("$base/health", "$base/abc/Configure/?from=player", "https://www.example.invalid", "https://shop.example.invalid/")) {
