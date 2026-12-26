@@ -20,6 +20,7 @@ import com.nuvio.app.features.livetv.calendar.CalendarPlanCommitResult
 import com.nuvio.app.features.livetv.calendar.CalendarPlanRejection
 import com.nuvio.app.features.livetv.data.optString
 import com.nuvio.app.features.profiles.ProfileRepository
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.CoroutineScope
@@ -812,6 +813,22 @@ internal object LiveTvRecordingScheduler {
         _schedules.value.filter { RecordingRules.fireTime(it) < now - 60_000L }.forEach { fire(it.id) }
     }
 
+    /** Starts [waiting] the moment the recording [earlierId] ends. Its own retry stays set in case. */
+    private fun startWhenEnded(earlierId: String, waiting: RecordingSchedule) {
+        scope.launch {
+            LiveTvRecorder.recordings.first { list -> list.none { it.id == earlierId && it.isRecording } }
+            val due = mutex.withLock {
+                // Gone or changed since: started by its retry, edited or cancelled.
+                if (waiting !in _schedules.value) return@withLock false
+                val ready = waiting.copy(nextTryMs = LiveTvClock.nowMs())
+                _schedules.value = _schedules.value.map { if (it == waiting) ready else it }
+                save()
+                true
+            }
+            if (due) fire(waiting.id)
+        }
+    }
+
     private fun arm(s: RecordingSchedule) {
         val at = RecordingRules.fireTime(s)
         if (at <= LiveTvClock.nowMs()) { fire(s.id); return }
@@ -860,7 +877,13 @@ internal object LiveTvRecordingScheduler {
                     } else null
                     _schedules.value = _schedules.value.mapNotNull { if (it == pending) retry else it }
                     save()
-                    retry?.let(::arm)
+                    retry?.let {
+                        arm(it)
+                        // Don't sit out the retry's margin: start this one as the earlier one ends.
+                        if (LiveTvRecorder.recordings.value.any { r -> r.id == recording.id && r.isRecording }) {
+                            startWhenEnded(recording.id, it)
+                        }
+                    }
                     retry == null
                 }
                 if (!started) { LiveTvRecorder.stopServiceIfIdle(); return@launch }

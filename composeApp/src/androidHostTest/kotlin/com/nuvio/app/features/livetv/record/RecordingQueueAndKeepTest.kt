@@ -131,6 +131,26 @@ class RecordingQueueAndKeepTest {
         verify(timeout = 5_000) { RecordingPlatform.scheduleAlarm("closing", now + 5_000) }
     }
 
+    @Test fun theNextShowStartsAsTheEarlierOneEndsNotAtTheRetry() {
+        val next = RecordingSchedule("handover", snapshot, "Next", null, null, now, now + 3_600_000, false)
+        schedules.value = listOf(next)
+        val earlier = recording("earlier", now - 3_600_000, RecordingStatus.RECORDING).copy(stopAtMs = now)
+        val list = MutableStateFlow(listOf(earlier))
+        every { LiveTvRecorder.recordings } returns list
+        every { LiveTvRecorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } returns earlier
+
+        LiveTvRecordingScheduler.fire("handover")
+        verify(timeout = 5_000) { RecordingPlatform.scheduleAlarm("handover", now + 5_000) }
+
+        // The earlier one has closed: the channel is free.
+        every { LiveTvRecorder.start(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } returns
+            recording("second", now, RecordingStatus.RECORDING)
+        list.value = emptyList()
+
+        verify(timeout = 4_000) { RecordingNotices.show(any()) }
+        assertTrue(schedules.value.isEmpty())
+    }
+
     @Test fun keepTheLastSparesKeptRecordingsAndIgnoresFailedOnes() {
         series.value = listOf(SeriesRule("series", snapshot, "Show"))
         every { LiveTvRecorder.recordings } returns MutableStateFlow(listOf(
