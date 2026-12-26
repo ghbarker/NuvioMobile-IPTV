@@ -1,16 +1,5 @@
 package com.nuvio.app.features.livetv.ui
 
-import nuvio.composeapp.generated.resources.livetv_lc_corner_card
-import nuvio.composeapp.generated.resources.livetv_lc_corner_card_desc
-import nuvio.composeapp.generated.resources.livetv_lc_pin
-import nuvio.composeapp.generated.resources.livetv_lc_pinned
-import nuvio.composeapp.generated.resources.livetv_lc_pinned_desc
-import nuvio.composeapp.generated.resources.livetv_lc_preview_home
-import nuvio.composeapp.generated.resources.livetv_lc_preview_home_desc
-import nuvio.composeapp.generated.resources.livetv_lc_preview_muted
-import nuvio.composeapp.generated.resources.livetv_lc_preview_muted_desc
-import nuvio.composeapp.generated.resources.livetv_lc_preview_no_timer
-import nuvio.composeapp.generated.resources.livetv_lc_preview_stop
 import com.nuvio.app.features.livetv.model.LiveSubtitleAppearance
 import com.nuvio.app.features.player.liveSubtitleValueLabel
 import nuvio.composeapp.generated.resources.livetv_account_banned
@@ -638,6 +627,17 @@ import nuvio.composeapp.generated.resources.livetv_ui_zone_us_central
 import nuvio.composeapp.generated.resources.livetv_ui_zone_us_eastern
 import nuvio.composeapp.generated.resources.livetv_ui_zone_us_mountain
 import nuvio.composeapp.generated.resources.livetv_ui_zone_us_pacific
+import nuvio.composeapp.generated.resources.livetv_lc_corner_card
+import nuvio.composeapp.generated.resources.livetv_lc_corner_card_desc
+import nuvio.composeapp.generated.resources.livetv_lc_pin
+import nuvio.composeapp.generated.resources.livetv_lc_pinned
+import nuvio.composeapp.generated.resources.livetv_lc_pinned_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_home
+import nuvio.composeapp.generated.resources.livetv_lc_preview_home_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_muted
+import nuvio.composeapp.generated.resources.livetv_lc_preview_muted_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_no_timer
+import nuvio.composeapp.generated.resources.livetv_lc_preview_stop
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.StringResource
 
