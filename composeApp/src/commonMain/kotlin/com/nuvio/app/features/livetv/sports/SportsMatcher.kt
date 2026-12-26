@@ -570,11 +570,21 @@ internal class SportsMatcher(private val db: GuideSearch = GuideSearch.Store) {
         channels: Map<String, LiveChannel>,
         shiftMs: Long
     ): List<GuideCandidate> {
-        val leagueWords = leagues.flatMap { l -> l.guideWords.map { it to l } }
+        runCatching { chooseLanguages(channels.values.toList(), channels.keys.fold(channels.size.toLong()) { h, k -> h * 31 + k.hashCode() }) }
+        val english = leagues.flatMap { l -> l.guideWords.map { it to l } }
+        val foreignWords = foreign.guideWords(leagues)
+        val leagueWords = english + foreignWords
         val hits = ArrayList<Pair<String, EpgProgram>>()
         runCatching {
-            if (leagueWords.isNotEmpty()) hits += db.findByWords(dayStart - shiftMs, dayEnd - shiftMs, dayStart - shiftMs, leagueWords.map { it.first }, inDescription = false)
+            if (leagueWords.isNotEmpty()) hits += db.findByWords(dayStart - shiftMs, dayEnd - shiftMs, dayStart - shiftMs, english.map { it.first }, inDescription = false)
             if (followedWords.isNotEmpty()) hits += db.findByWords(dayStart - shiftMs, dayEnd - shiftMs, dayStart - shiftMs, followedWords, inDescription = true)
+            // The stored guide's own word search only knows English capitals, and nothing of vowel points or
+            // accents: words in other alphabets are looked for in the cleaned-up titles instead.
+            val looked = foreignWords.map { norm(it.first).trim() }.filter(SportsScripts::worthLooking)
+            if (looked.isNotEmpty()) db.scanListings(dayStart - shiftMs, dayEnd - shiftMs, dayStart - shiftMs) { ch, start, stop, title, descr, cat ->
+                if (title.any(SportsScripts::isForeign) && norm(title).let { nt -> looked.any { hasWord(nt, it) } })
+                    hits += ch to EpgProgram(startMs = start, stopMs = stop, title = title, description = descr, category = cat)
+            }
         }
         val candidates = ArrayList<GuideCandidate>()
         val seen = HashSet<String>()
@@ -705,7 +715,8 @@ internal class SportsMatcher(private val db: GuideSearch = GuideSearch.Store) {
 
     /** A title's words that tell one session or game from another (not the sport's own words, session words or numbers). */
     private fun sessionWords(title: String, league: League): Set<String> {
-        val own = league.guideWords.flatMapTo(HashSet()) { norm(it).trim().split(' ') }
+        val own = (league.guideWords + foreign.league(league.id)).flatMapTo(HashSet()) { norm(it).trim().split(' ') }
+        SportsCatalog.FOREIGN_LIVE_WORDS.forEach { own += it.split(' ') }
         return norm(title).trim().split(' ').filterTo(HashSet()) { w ->
             w.length >= 3 && w.any { it.isLetter() } && w !in own && w !in GENERIC_TOURNAMENT_WORDS && w !in SESSION_WORDS
         }

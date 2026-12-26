@@ -114,6 +114,19 @@ class SportsForeignNamesTest {
         assertEquals(setOf(titles[2_345]), found(game("Arsenal", "Chelsea"), titles))
     }
 
+    /** The sports with no score schedule are found by the guide's own words for them. */
+    @Test fun dartsAndSnookerInHebrewRussianAndKoreanGuides() {
+        val titles = listOf("דארטס: אליפות העולם, שידור חי", "Снукер. Чемпионат Британии. Прямая трансляция",
+            "다트 세계 선수권 생중계", "ליגת הרוגבי - שידור חי", "חדשות הערב, שידור חי", "תקציר: דארטס")
+        val guide = GuideSearch.InMemory(titles.indices.associate { "guide-$it" to listOf(EpgProgram(now, now + 3 * hour, titles[it])) })
+        val matcher = SportsMatcher(guide)
+        val leagues = SportsCatalog.all.filter { it.guideOnly }
+        val candidates = matcher.guideCandidates(now - hour, now + 24 * hour, leagues, emptyList(),
+            channels(titles.size).associateBy { it.key }, 0)
+        val found = matcher.guideEvents(candidates, SportsGuideTitleExclusions(emptyList()), now)
+        assertEquals(listOf("guide/darts", "guide/darts", "guide/rugby-league", "guide/snooker"), found.map { it.leagueId }.sorted())
+    }
+
     @Test fun everyNamesFileLoads() {
         val every = listOf("he", "ar", "fa", "ru", "uk", "bg", "sr", "el", "zh", "ja", "ko", "th", "ka", "hy", "hi")
         val arsenal = TeamInfo("soccer/eng.1", "1", "Arsenal", "Arsenal", "ARS", null, null, null, null)
