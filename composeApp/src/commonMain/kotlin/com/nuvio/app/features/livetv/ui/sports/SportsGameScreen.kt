@@ -1265,7 +1265,7 @@ internal fun SportsChannelRow(row: SportsChannelRowInfo, guide: GuideLine? = nul
                         rate?.let { QualityBadge(it, solid = quality.measured, top = false) }
                     }
                 } else {
-                    SportsBadge(quality.label, tokens.colors.surfaceElevated, tokens.colors.textSecondary)
+                    SportsBadge("\u2066${quality.label}\u2069", tokens.colors.surfaceElevated, tokens.colors.textSecondary)
                 }
             }
             when {
