@@ -55,4 +55,5 @@
     <string name="mcode_playing">இயங்குகிறது</string>
     <string name="mcode_added_by_x">%1$s சேர்த்தார்</string>
     <string name="mcode_this_track_couldn_t_be_played">இந்தப் பாடலை இயக்க முடியவில்லை.</string>
+    <string name="mcode_no_lyrics_found">இந்தப் பாடலுக்கு வரிகள் கிடைக்கவில்லை.</string>
 </resources>

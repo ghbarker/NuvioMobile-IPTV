@@ -55,4 +55,5 @@
     <string name="mcode_playing">Se redă</string>
     <string name="mcode_added_by_x">Adăugat de %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Această piesă nu a putut fi redată.</string>
+    <string name="mcode_no_lyrics_found">Nu s-au găsit versuri pentru această piesă.</string>
 </resources>

@@ -55,4 +55,5 @@
     <string name="mcode_playing">מתנגן</string>
     <string name="mcode_added_by_x">נוסף על ידי %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">לא ניתן להפעיל את הרצועה הזו.</string>
+    <string name="mcode_no_lyrics_found">לא נמצאו מילים לשיר הזה.</string>
 </resources>

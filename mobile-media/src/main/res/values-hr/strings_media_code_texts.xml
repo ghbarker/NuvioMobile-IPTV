@@ -55,4 +55,5 @@
     <string name="mcode_playing">Reproducira se</string>
     <string name="mcode_added_by_x">Dodao %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Ovu pjesmu nije moguće reproducirati.</string>
+    <string name="mcode_no_lyrics_found">Nisu pronađeni stihovi za ovu pjesmu.</string>
 </resources>

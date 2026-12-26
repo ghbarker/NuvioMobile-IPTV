@@ -55,4 +55,5 @@
     <string name="mcode_playing">Lejátszás folyamatban</string>
     <string name="mcode_added_by_x">Hozzáadta: %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Ezt a számot nem sikerült lejátszani.</string>
+    <string name="mcode_no_lyrics_found">Ehhez a számhoz nem található dalszöveg.</string>
 </resources>

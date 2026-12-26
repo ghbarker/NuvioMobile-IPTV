@@ -55,4 +55,5 @@
     <string name="mcode_playing">Възпроизвежда се</string>
     <string name="mcode_added_by_x">Добавено от %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Тази песен не можа да се възпроизведе.</string>
+    <string name="mcode_no_lyrics_found">Не е намерен текст за тази песен.</string>
 </resources>

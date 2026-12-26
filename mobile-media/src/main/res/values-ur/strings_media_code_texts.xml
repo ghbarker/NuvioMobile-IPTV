@@ -55,4 +55,5 @@
     <string name="mcode_playing">چل رہا ہے</string>
     <string name="mcode_added_by_x">%1$s نے شامل کیا</string>
     <string name="mcode_this_track_couldn_t_be_played">یہ ٹریک چلایا نہیں جا سکا۔</string>
+    <string name="mcode_no_lyrics_found">اس ٹریک کے بول نہیں ملے۔</string>
 </resources>

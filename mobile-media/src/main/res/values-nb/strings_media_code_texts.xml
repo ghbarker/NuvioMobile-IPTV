@@ -55,4 +55,5 @@
     <string name="mcode_playing">Avspilles</string>
     <string name="mcode_added_by_x">Lagt til av %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Dette sporet kunne ikke spilles av.</string>
+    <string name="mcode_no_lyrics_found">Fant ingen sangtekst til dette sporet.</string>
 </resources>

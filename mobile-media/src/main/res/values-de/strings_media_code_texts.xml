@@ -55,4 +55,5 @@
     <string name="mcode_playing">Wird abgespielt</string>
     <string name="mcode_added_by_x">Hinzugefügt von %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Dieser Titel konnte nicht abgespielt werden.</string>
+    <string name="mcode_no_lyrics_found">Für diesen Titel wurde kein Songtext gefunden.</string>
 </resources>

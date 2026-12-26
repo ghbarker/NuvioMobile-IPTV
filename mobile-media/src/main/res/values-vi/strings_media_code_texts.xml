@@ -55,4 +55,5 @@
     <string name="mcode_playing">Đang phát</string>
     <string name="mcode_added_by_x">Được thêm bởi %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Không phát được bài này.</string>
+    <string name="mcode_no_lyrics_found">Không tìm thấy lời cho bài hát này.</string>
 </resources>

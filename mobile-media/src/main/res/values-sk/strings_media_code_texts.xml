@@ -55,4 +55,5 @@
     <string name="mcode_playing">Prehráva sa</string>
     <string name="mcode_added_by_x">Pridal %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Túto skladbu sa nepodarilo prehrať.</string>
+    <string name="mcode_no_lyrics_found">K tejto skladbe sa nenašiel žiadny text.</string>
 </resources>

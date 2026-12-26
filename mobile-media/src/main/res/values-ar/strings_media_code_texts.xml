@@ -55,4 +55,5 @@
     <string name="mcode_playing">قيد التشغيل</string>
     <string name="mcode_added_by_x">تمت الإضافة بواسطة %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">تعذّر تشغيل هذا المقطع.</string>
+    <string name="mcode_no_lyrics_found">لم يتم العثور على كلمات لهذا المقطع.</string>
 </resources>

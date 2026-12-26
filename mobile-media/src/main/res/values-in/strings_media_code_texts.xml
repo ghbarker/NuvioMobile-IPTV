@@ -55,4 +55,5 @@
     <string name="mcode_playing">Sedang Diputar</string>
     <string name="mcode_added_by_x">Ditambahkan oleh %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Lagu ini tidak dapat diputar.</string>
+    <string name="mcode_no_lyrics_found">Lirik lagu ini tidak ditemukan.</string>
 </resources>
