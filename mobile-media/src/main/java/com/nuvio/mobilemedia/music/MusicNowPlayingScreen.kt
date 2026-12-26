@@ -1356,7 +1356,7 @@ private fun QueuePanel(
         contentPadding = PaddingValues(bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        item { com.nuvio.mobilemedia.Choice("Manage queue & sleep timer") { onManage() } }
+        item { com.nuvio.mobilemedia.Choice(androidx.compose.ui.res.stringResource(com.nuvio.mobilemedia.R.string.mcode_manage_queue_sleep_timer)) { onManage() } }
         if (state.upNext.isEmpty()) item {
             Text(
                 text = stringResource(if (state.repeatMode == RepeatMode.ALL)

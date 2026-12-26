@@ -1,5 +1,16 @@
 package com.nuvio.app.features.livetv.ui
 
+import nuvio.composeapp.generated.resources.livetv_lc_corner_card
+import nuvio.composeapp.generated.resources.livetv_lc_corner_card_desc
+import nuvio.composeapp.generated.resources.livetv_lc_pin
+import nuvio.composeapp.generated.resources.livetv_lc_pinned
+import nuvio.composeapp.generated.resources.livetv_lc_pinned_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_home
+import nuvio.composeapp.generated.resources.livetv_lc_preview_home_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_muted
+import nuvio.composeapp.generated.resources.livetv_lc_preview_muted_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_no_timer
+import nuvio.composeapp.generated.resources.livetv_lc_preview_stop
 import com.nuvio.app.features.livetv.model.LiveSubtitleAppearance
 import com.nuvio.app.features.player.liveSubtitleValueLabel
 import nuvio.composeapp.generated.resources.livetv_account_banned
@@ -1127,16 +1138,16 @@ internal fun LiveTvSettingsBody(
                 SettingsGroupDivider(isTablet = isTablet)
                 if (com.nuvio.app.features.livetv.multiview.isMultiviewSupported) {
                     SettingsSwitchRow(
-                        title = "Preview Home channels on long press",
-                        description = "Hold a channel to preview it. With this off, use Preview channel in its menu.",
+                        title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_home),
+                        description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_home_desc),
                         checked = settings.previewHomeChannels,
                         isTablet = isTablet,
                         onCheckedChange = { on -> update { it.copy(previewHomeChannels = on) } },
                     )
                     SettingsGroupDivider(isTablet = isTablet)
                     SettingsSwitchRow(
-                        title = "Start Home previews muted",
-                        description = "You can change the sound in the preview.",
+                        title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_muted),
+                        description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_muted_desc),
                         checked = settings.muteHomePreview,
                         isTablet = isTablet,
                         onCheckedChange = { on -> update { it.copy(muteHomePreview = on) } },
@@ -1529,16 +1540,16 @@ internal fun LiveTvSettingsBody(
                 )
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsSwitchRow(
-                    title = "Game corner card",
-                    description = "Show the current game when Live TV controls are open.",
+                    title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_corner_card),
+                    description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_corner_card_desc),
                     checked = sports.cornerCard != false,
                     isTablet = isTablet,
                     onCheckedChange = { on -> SportsRepository.updateSettings { it.copy(cornerCard = on) } },
                 )
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsSwitchRow(
-                    title = "Pinned scores",
-                    description = "Pin up to three live games from their game pages during playback.",
+                    title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_pinned),
+                    description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_pinned_desc),
                     checked = sports.pinnedScores != false,
                     isTablet = isTablet,
                     onCheckedChange = { on -> SportsRepository.updateSettings { it.copy(pinnedScores = on) } },
@@ -3542,6 +3553,6 @@ private fun HomePreviewDuration(minutes: Int, set: (Int) -> Unit) {
     androidx.compose.material3.TextButton(onClick = {
         set(when (minutes) { 0 -> 1; 1 -> 5; 5 -> 10; 10 -> 15; 15 -> 30; else -> 0 })
     }) {
-        androidx.compose.material3.Text(if (minutes > 0) "Stop Home previews after $minutes min" else "Home previews · No timer")
+        androidx.compose.material3.Text(if (minutes > 0) org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_stop, minutes) else org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_no_timer))
     }
 }
