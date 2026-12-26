@@ -22,7 +22,7 @@ internal fun measuredSportsQuality(width: Int?, height: Int?, frameRate: Float?)
     if (width == null || width !in 1..16384 || height == null || height !in 1..16384) return null
     val rate = frameRate?.takeIf { it in 1f..240f }?.let { (it * 1000).roundToInt() / 1000f } ?: 0f
     val label = buildString {
-        append("${width}×${height}")
+        append("\u2066${width}×${height}\u2069")
         if (rate != 0f) {
             append(" · ")
             append(if (rate == rate.toInt().toFloat()) rate.toInt().toString() else rate.toString())

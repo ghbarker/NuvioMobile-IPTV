@@ -55,4 +55,5 @@
     <string name="mcode_playing">Wordt afgespeeld</string>
     <string name="mcode_added_by_x">Toegevoegd door %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Dit nummer kan niet worden afgespeeld.</string>
+    <string name="mcode_no_lyrics_found">Geen songtekst gevonden voor dit nummer.</string>
 </resources>

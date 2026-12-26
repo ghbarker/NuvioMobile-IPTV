@@ -55,4 +55,5 @@
     <string name="mcode_playing">Παίζει</string>
     <string name="mcode_added_by_x">Προστέθηκε από %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Δεν ήταν δυνατή η αναπαραγωγή αυτού του κομματιού.</string>
+    <string name="mcode_no_lyrics_found">Δεν βρέθηκαν στίχοι για αυτό το κομμάτι.</string>
 </resources>

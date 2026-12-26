@@ -55,4 +55,5 @@
     <string name="mcode_playing">চলছে</string>
     <string name="mcode_added_by_x">%1$s যোগ করেছেন</string>
     <string name="mcode_this_track_couldn_t_be_played">এই ট্র্যাকটি চালানো যায়নি।</string>
+    <string name="mcode_no_lyrics_found">এই ট্র্যাকের কোনো লিরিক্স পাওয়া যায়নি।</string>
 </resources>

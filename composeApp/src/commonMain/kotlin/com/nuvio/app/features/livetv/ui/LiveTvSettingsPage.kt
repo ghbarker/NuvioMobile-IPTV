@@ -1,5 +1,10 @@
 package com.nuvio.app.features.livetv.ui
 
+import com.nuvio.app.features.livetv.record.hevcSkipReasonResource
+import nuvio.composeapp.generated.resources.livetv_sports_design_gradient
+import nuvio.composeapp.generated.resources.livetv_sports_design_split
+import nuvio.composeapp.generated.resources.livetv_sports_design_ghost
+import nuvio.composeapp.generated.resources.livetv_sports_design_studio
 import com.nuvio.app.features.livetv.model.LiveSubtitleAppearance
 import com.nuvio.app.features.player.liveSubtitleValueLabel
 import nuvio.composeapp.generated.resources.livetv_account_banned
@@ -1509,7 +1514,7 @@ internal fun LiveTvSettingsBody(
                     title = stringResource(Res.string.mobile_card_design),
                     description = stringResource(Res.string.mobile_card_design_desc),
                     isTablet = isTablet,
-                    trailingContent = { ValueLabel(sports.cardDesign.replaceFirstChar { it.uppercase() }) },
+                    trailingContent = { ValueLabel(cardDesignLabel(sports.cardDesign)) },
                     onClick = { dialog = LiveDialog.CardDesign },
                 )
                 SettingsGroupDivider(isTablet = isTablet)
@@ -1726,7 +1731,8 @@ internal fun LiveTvSettingsBody(
             SettingsGroup(isTablet = isTablet) {
                 SettingsNavigationRow(
                     title = stringResource(Res.string.livetv_rec_optimization),
-                    description = conversionUnavailable ?: stringResource(Res.string.livetv_rec_optimization_description),
+                    description = conversionUnavailable?.let { code -> hevcSkipReasonResource(code)?.let { stringResource(it) } ?: code }
+                        ?: stringResource(Res.string.livetv_rec_optimization_description),
                     isTablet = isTablet,
                     trailingContent = { ValueLabel(if (settings.recordingOptimization == "HEVC") "HEVC" else stringResource(Res.string.livetv_rec_optimization_off)) },
                     onClick = { dialog = LiveDialog.RecordOptimization },
@@ -2340,7 +2346,7 @@ internal fun LiveTvSettingsBody(
         ) { v -> update { it.copy(onDemandStreamsPosition = v) } }
         LiveDialog.VodDefaultSort -> ChoiceDialog(
             title = stringResource(Res.string.livetv_vod_default_sort),
-            options = VodSort.entries.map { it to it.label },
+            options = VodSort.entries.map { it to stringResource(it.labelRes) },
             selected = VodSort.parse(settings.vodDefaultSort) ?: VodSort.DEFAULT,
             onDismiss = close,
         ) { v -> update { it.copy(vodDefaultSort = VodSort.encode(v)) } }
@@ -2523,7 +2529,7 @@ internal fun LiveTvSettingsBody(
         }
         LiveDialog.CardDesign -> ChoiceDialog(
             title = stringResource(Res.string.mobile_card_design),
-            options = listOf("gradient", "split", "ghost", "studio").map { key -> key to key.replaceFirstChar { it.uppercase() } },
+            options = listOf("gradient", "split", "ghost", "studio").map { key -> key to cardDesignLabel(key) },
             selected = sports.cardDesign,
             onDismiss = close,
         ) { v -> SportsRepository.updateSettings { it.copy(cardDesign = v) } }
@@ -3556,3 +3562,13 @@ private fun HomePreviewDuration(minutes: Int, set: (Int) -> Unit) {
         androidx.compose.material3.Text(if (minutes > 0) org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_stop, minutes) else org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_no_timer))
     }
 }
+
+@Composable
+private fun cardDesignLabel(design: String): String = stringResource(
+    when (design) {
+        "split" -> Res.string.livetv_sports_design_split
+        "ghost" -> Res.string.livetv_sports_design_ghost
+        "studio" -> Res.string.livetv_sports_design_studio
+        else -> Res.string.livetv_sports_design_gradient
+    }
+)

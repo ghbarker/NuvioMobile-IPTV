@@ -55,4 +55,5 @@
     <string name="mcode_playing">Reproduciendo</string>
     <string name="mcode_added_by_x">Añadido por %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">No se pudo reproducir esta pista.</string>
+    <string name="mcode_no_lyrics_found">No se encontró la letra de esta canción.</string>
 </resources>

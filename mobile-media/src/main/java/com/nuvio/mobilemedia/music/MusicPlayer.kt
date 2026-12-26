@@ -795,7 +795,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return when {
             id.startsWith("webdav:") -> "WebDAV"
             id.startsWith("navidrome:") -> "Navidrome"
-            id.startsWith("local:") || song.localUri != null -> "This device"
+            id.startsWith("local:") || song.localUri != null -> appContext?.getString(R.string.touch_live_tv_ui_this_device) ?: "This device"
             MusicAddonRegistry.isAddonTrack(id) -> MusicAddonRegistry.sourceName(id) ?: "Addon"
             else -> "YouTube"
         }

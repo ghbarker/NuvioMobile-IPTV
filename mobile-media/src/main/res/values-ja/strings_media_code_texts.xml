@@ -55,4 +55,5 @@
     <string name="mcode_playing">再生中</string>
     <string name="mcode_added_by_x">%1$s が追加</string>
     <string name="mcode_this_track_couldn_t_be_played">この曲は再生できませんでした。</string>
+    <string name="mcode_no_lyrics_found">この曲の歌詞は見つかりませんでした。</string>
 </resources>

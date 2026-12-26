@@ -55,4 +55,5 @@
     <string name="mcode_playing">Відтворюється</string>
     <string name="mcode_added_by_x">Додав(-ла) %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Не вдалося відтворити цей трек.</string>
+    <string name="mcode_no_lyrics_found">Текст цієї пісні не знайдено.</string>
 </resources>

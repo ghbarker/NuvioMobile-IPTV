@@ -55,4 +55,5 @@
     <string name="mcode_playing">Odtwarzane</string>
     <string name="mcode_added_by_x">Dodane przez %1$s</string>
     <string name="mcode_this_track_couldn_t_be_played">Nie udało się odtworzyć tego utworu.</string>
+    <string name="mcode_no_lyrics_found">Nie znaleziono tekstu tego utworu.</string>
 </resources>
