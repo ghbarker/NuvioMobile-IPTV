@@ -2502,4 +2502,10 @@
     <string name="livetv_xtream_lineup_url">URL playlistu M3U (volitelné)</string>
     <string name="livetv_xtream_lineup_description">Použije názvy kanálů, skupiny a pořadí z M3U, zatímco přehrávání probíhá přes toto přihlášení Xtream. Neshodné položky se přeskočí. Ponechte prázdné pro seznam Xtream. Odkaz XMLTV přidejte zvlášť v Průvodcích.</string>
     <string name="livetv_xtream_lineup_invalid_url">Zadejte platnou URL playlistu HTTP nebo HTTPS.</string>
+    <string name="livetv_sports_follow_league">Sledovat %1$s</string>
+    <string name="livetv_sports_following_league">Sledujete %1$s</string>
+    <string name="livetv_rec_min_left">Zbývá %1$d min</string>
+    <string name="livetv_rec_watched">Zhlédnuto</string>
+    <string name="livetv_rec_mark_watched">Označit jako zhlédnuté</string>
+    <string name="livetv_rec_mark_unwatched">Označit jako nezhlédnuté</string>
 </resources>

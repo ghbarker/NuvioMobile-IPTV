@@ -664,4 +664,5 @@
     <string name="livetv_ui_cal_saved_using">%2$s-এর জন্য %1$s ব্যবহার করা হচ্ছে</string>
     <string name="livetv_calendar_a_channel_gone">আপনার প্লেলিস্টে আর নেই এমন একটি চ্যানেল</string>
     <string name="livetv_sports_hub_search_hint">খেলা, দল, লিগ খুঁজুন…</string>
+    <string name="livetv_sort_a_z">নাম অনুযায়ী সাজান (A–Z)</string>
 </resources>

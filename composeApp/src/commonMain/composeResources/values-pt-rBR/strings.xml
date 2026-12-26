@@ -2902,4 +2902,10 @@
     <string name="livetv_xtream_lineup_url">URL da playlist M3U (opcional)</string>
     <string name="livetv_xtream_lineup_description">Usa os nomes, grupos e ordem dos canais da M3U enquanto a reprodução passa por este login Xtream. Entradas sem correspondência são ignoradas. Deixe em branco para usar a lista do Xtream. Adicione o link XMLTV separadamente em Guias.</string>
     <string name="livetv_xtream_lineup_invalid_url">Digite uma URL de playlist HTTP ou HTTPS válida.</string>
+    <string name="livetv_sports_follow_league">Seguir %1$s</string>
+    <string name="livetv_sports_following_league">Seguindo %1$s</string>
+    <string name="livetv_rec_min_left">Faltam %1$d min</string>
+    <string name="livetv_rec_watched">Assistidos</string>
+    <string name="livetv_rec_mark_watched">Marcar como assistido</string>
+    <string name="livetv_rec_mark_unwatched">Marcar como não assistido</string>
 </resources>

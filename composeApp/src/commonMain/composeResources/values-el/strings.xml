@@ -2868,4 +2868,10 @@
     <string name="livetv_xtream_lineup_url">URL λίστας M3U (προαιρετικό)</string>
     <string name="livetv_xtream_lineup_description">Χρήση ονομάτων καναλιών, ομάδων και σειράς από το M3U ενώ η αναπαραγωγή γίνεται μέσω αυτής της σύνδεσης Xtream. Οι εγγραφές χωρίς αντιστοίχιση παραλείπονται. Αφήστε κενό για τη λίστα του Xtream. Προσθέστε τον σύνδεσμο XMLTV ξεχωριστά στους Οδηγούς.</string>
     <string name="livetv_xtream_lineup_invalid_url">Εισαγάγετε έγκυρο URL λίστας HTTP ή HTTPS.</string>
+    <string name="livetv_sports_follow_league">Ακολούθησε %1$s</string>
+    <string name="livetv_sports_following_league">Ακολουθείς %1$s</string>
+    <string name="livetv_rec_min_left">%1$d λεπ. απομένουν</string>
+    <string name="livetv_rec_watched">Προβλήθηκε</string>
+    <string name="livetv_rec_mark_watched">Επισήμανση ως προβληθέν</string>
+    <string name="livetv_rec_mark_unwatched">Επισήμανση ως μη προβληθέν</string>
 </resources>

@@ -1701,4 +1701,10 @@
     <string name="livetv_xtream_lineup_url">URL playlist M3U (opsional)</string>
     <string name="livetv_xtream_lineup_description">Gunakan nama saluran, grup, dan urutan dari M3U saat memutar melalui login Xtream ini. Entri yang tidak cocok dilewati. Kosongkan untuk memakai daftar Xtream. Tambahkan tautan XMLTV secara terpisah di Panduan.</string>
     <string name="livetv_xtream_lineup_invalid_url">Masukkan URL playlist HTTP atau HTTPS yang valid.</string>
+    <string name="livetv_sports_follow_league">Ikuti %1$s</string>
+    <string name="livetv_sports_following_league">Mengikuti %1$s</string>
+    <string name="livetv_rec_min_left">Sisa %1$d mnt</string>
+    <string name="livetv_rec_watched">Sudah ditonton</string>
+    <string name="livetv_rec_mark_watched">Tandai sudah ditonton</string>
+    <string name="livetv_rec_mark_unwatched">Tandai belum ditonton</string>
 </resources>

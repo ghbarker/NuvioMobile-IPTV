@@ -2755,4 +2755,10 @@
     <string name="livetv_xtream_lineup_invalid_url">Introduce una URL HTTP o HTTPS válida para la lista.</string>
     <string name="livetv_xtream_backup_hosts">Servidores de respaldo (opcional, separados por comas)</string>
     <string name="livetv_xtream_backup_hosts_error">Introduce hasta cinco direcciones de servidor HTTP o HTTPS sin credenciales ni parámetros de consulta.</string>
+    <string name="livetv_sports_follow_league">Seguir a %1$s</string>
+    <string name="livetv_sports_following_league">Sigues a %1$s</string>
+    <string name="livetv_rec_min_left">Quedan %1$d min</string>
+    <string name="livetv_rec_watched">Visto</string>
+    <string name="livetv_rec_mark_watched">Marcar como visto</string>
+    <string name="livetv_rec_mark_unwatched">Marcar como no visto</string>
 </resources>

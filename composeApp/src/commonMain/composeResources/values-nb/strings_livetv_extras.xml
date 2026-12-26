@@ -664,4 +664,5 @@
     <string name="livetv_ui_cal_saved_using">Bruker %1$s for %2$s</string>
     <string name="livetv_calendar_a_channel_gone">en kanal som ikke lenger er i spillelisten din</string>
     <string name="livetv_sports_hub_search_hint">Søk etter kamper, lag, ligaer…</string>
+    <string name="livetv_sort_a_z">Sorter etter navn (A–Å)</string>
 </resources>

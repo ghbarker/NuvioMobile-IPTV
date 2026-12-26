@@ -664,4 +664,5 @@
     <string name="livetv_ui_cal_saved_using">Използване на %1$s за %2$s</string>
     <string name="livetv_calendar_a_channel_gone">канал, който вече не е във Вашия плейлист</string>
     <string name="livetv_sports_hub_search_hint">Търси мачове, отбори, лиги…</string>
+    <string name="livetv_sort_a_z">Подреди по име (А–Я)</string>
 </resources>

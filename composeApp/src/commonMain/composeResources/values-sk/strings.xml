@@ -2881,4 +2881,10 @@
     <string name="livetv_xtream_lineup_url">URL playlistu M3U (voliteľné)</string>
     <string name="livetv_xtream_lineup_description">Použije názvy kanálov, skupiny a poradie z M3U, kým prehrávanie prebieha cez toto prihlásenie Xtream. Nezhodné položky sa preskočia. Nechajte prázdne pre zoznam Xtream. Odkaz XMLTV pridajte zvlášť v Sprievodcoch.</string>
     <string name="livetv_xtream_lineup_invalid_url">Zadajte platnú URL playlistu HTTP alebo HTTPS.</string>
+    <string name="livetv_sports_follow_league">Sledovať %1$s</string>
+    <string name="livetv_sports_following_league">Sledujete %1$s</string>
+    <string name="livetv_rec_min_left">Zostáva %1$d min</string>
+    <string name="livetv_rec_watched">Videné</string>
+    <string name="livetv_rec_mark_watched">Označiť ako videné</string>
+    <string name="livetv_rec_mark_unwatched">Označiť ako nevidené</string>
 </resources>

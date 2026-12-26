@@ -2760,4 +2760,10 @@
     <string name="livetv_xtream_lineup_url">M3U-afspeellijst-URL (optioneel)</string>
     <string name="livetv_xtream_lineup_description">Gebruik de zendernamen, groepen en volgorde uit de M3U terwijl het afspelen via deze Xtream-login loopt. Items zonder match worden overgeslagen. Laat leeg om de Xtream-zenderlijst te gebruiken. Voeg de XMLTV-link apart toe onder Gidsen.</string>
     <string name="livetv_xtream_lineup_invalid_url">Voer een geldige HTTP- of HTTPS-afspeellijst-URL in.</string>
+    <string name="livetv_sports_follow_league">%1$s volgen</string>
+    <string name="livetv_sports_following_league">Je volgt %1$s</string>
+    <string name="livetv_rec_min_left">Nog %1$d min</string>
+    <string name="livetv_rec_watched">Bekeken</string>
+    <string name="livetv_rec_mark_watched">Markeren als bekeken</string>
+    <string name="livetv_rec_mark_unwatched">Markeren als onbekeken</string>
 </resources>

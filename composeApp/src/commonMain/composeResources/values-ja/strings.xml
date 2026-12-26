@@ -2759,4 +2759,10 @@
     <string name="livetv_xtream_lineup_url">M3U プレイリスト URL（任意）</string>
     <string name="livetv_xtream_lineup_description">この Xtream ログインで再生しながら、M3U のチャンネル名・グループ・並び順を使用します。一致しない項目はスキップされます。Xtream のラインナップを使う場合は空欄にしてください。XMLTV リンクはガイドで別途追加してください。</string>
     <string name="livetv_xtream_lineup_invalid_url">有効な HTTP または HTTPS のプレイリスト URL を入力してください。</string>
+    <string name="livetv_sports_follow_league">%1$sをフォロー</string>
+    <string name="livetv_sports_following_league">%1$sをフォロー中</string>
+    <string name="livetv_rec_min_left">残り %1$d 分</string>
+    <string name="livetv_rec_watched">視聴済み</string>
+    <string name="livetv_rec_mark_watched">視聴済みにする</string>
+    <string name="livetv_rec_mark_unwatched">未視聴にする</string>
 </resources>

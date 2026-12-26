@@ -2846,4 +2846,10 @@
     <string name="livetv_xtream_lineup_description">Использовать названия каналов, группы и порядок из M3U, пока воспроизведение идёт через этот вход Xtream. Несовпадающие записи пропускаются. Оставьте пустым, чтобы использовать список Xtream. Ссылку XMLTV добавьте отдельно в разделе «Телегиды».</string>
     <string name="livetv_xtream_lineup_invalid_url">Введите корректный URL плейлиста HTTP или HTTPS.</string>
     <string name="player_android_libmpv_output_gpu_desc">Совместимый рендерер для устройств, где возникают проблемы с GPU next.</string>
+    <string name="livetv_sports_follow_league">Следить за %1$s</string>
+    <string name="livetv_sports_following_league">Вы следите за %1$s</string>
+    <string name="livetv_rec_min_left">Осталось %1$d мин</string>
+    <string name="livetv_rec_watched">Просмотрено</string>
+    <string name="livetv_rec_mark_watched">Отметить как просмотренное</string>
+    <string name="livetv_rec_mark_unwatched">Отметить как непросмотренное</string>
 </resources>

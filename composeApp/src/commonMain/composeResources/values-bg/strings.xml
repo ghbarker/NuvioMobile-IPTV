@@ -2677,4 +2677,10 @@
     <string name="livetv_xtream_lineup_url">URL на M3U плейлист (по избор)</string>
     <string name="livetv_xtream_lineup_description">Използва имената, групите и реда на каналите от M3U, докато възпроизвеждането минава през този Xtream вход. Несъвпадащите записи се пропускат. Оставете празно, за да използвате списъка на Xtream. Добавете XMLTV връзката отделно в Справочници.</string>
     <string name="livetv_xtream_lineup_invalid_url">Въведете валиден HTTP или HTTPS URL на плейлист.</string>
+    <string name="livetv_sports_follow_league">Следвай %1$s</string>
+    <string name="livetv_sports_following_league">Следваш %1$s</string>
+    <string name="livetv_rec_min_left">Остават %1$d мин</string>
+    <string name="livetv_rec_watched">Гледано</string>
+    <string name="livetv_rec_mark_watched">Маркирай като гледано</string>
+    <string name="livetv_rec_mark_unwatched">Маркирай като негледано</string>
 </resources>

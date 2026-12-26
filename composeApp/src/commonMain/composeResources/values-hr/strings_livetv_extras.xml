@@ -674,4 +674,5 @@
     <string name="livetv_ui_cal_saved_using">Koristi se %1$s za %2$s</string>
     <string name="livetv_calendar_a_channel_gone">kanal koji više nije u vašem popisu</string>
     <string name="livetv_sports_hub_search_hint">Traži utakmice, timove, lige…</string>
+    <string name="livetv_sort_a_z">Poredaj po nazivu (A–Ž)</string>
 </resources>

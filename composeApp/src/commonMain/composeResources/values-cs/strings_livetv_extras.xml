@@ -684,4 +684,5 @@
     <string name="livetv_ui_cal_saved_using">Používá se %1$s pro %2$s</string>
     <string name="livetv_calendar_a_channel_gone">kanál, který už není ve vašem playlistu</string>
     <string name="livetv_sports_hub_search_hint">Hledat zápasy, týmy, ligy…</string>
+    <string name="livetv_sort_a_z">Seřadit podle názvu (A–Z)</string>
 </resources>

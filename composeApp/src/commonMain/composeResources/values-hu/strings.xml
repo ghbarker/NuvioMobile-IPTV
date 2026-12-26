@@ -2901,4 +2901,10 @@
     <string name="livetv_xtream_lineup_url">M3U lejátszási lista URL (nem kötelező)</string>
     <string name="livetv_xtream_lineup_description">Az M3U csatornaneveit, csoportjait és sorrendjét használja, miközben a lejátszás ezen az Xtream bejelentkezésen keresztül történik. A nem egyező elemek kimaradnak. Hagyd üresen az Xtream lista használatához. Az XMLTV linket külön add hozzá a Műsorújságoknál.</string>
     <string name="livetv_xtream_lineup_invalid_url">Adj meg érvényes HTTP vagy HTTPS lejátszási lista URL-t.</string>
+    <string name="livetv_sports_follow_league">%1$s követése</string>
+    <string name="livetv_sports_following_league">Követed: %1$s</string>
+    <string name="livetv_rec_min_left">%1$d perc van hátra</string>
+    <string name="livetv_rec_watched">Megtekintett</string>
+    <string name="livetv_rec_mark_watched">Megjelölés megtekintettként</string>
+    <string name="livetv_rec_mark_unwatched">Megjelölés nem megtekintettként</string>
 </resources>

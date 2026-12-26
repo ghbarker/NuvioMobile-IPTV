@@ -2594,4 +2594,10 @@
     <string name="livetv_xtream_lineup_url">M3U پلے لسٹ URL (اختیاری)</string>
     <string name="livetv_xtream_lineup_description">اس Xtream لاگ اِن سے چلاتے وقت M3U کے چینل نام، گروپس اور ترتیب استعمال کریں۔ غیر مماثل اندراجات چھوڑ دیے جاتے ہیں۔ Xtream فہرست کے لیے خالی چھوڑ دیں۔ XMLTV لنک گائیڈز میں الگ سے شامل کریں۔</string>
     <string name="livetv_xtream_lineup_invalid_url">درست HTTP یا HTTPS پلے لسٹ URL درج کریں۔</string>
+    <string name="livetv_sports_follow_league">%1$s کو فالو کریں</string>
+    <string name="livetv_sports_following_league">%1$s فالو ہو رہا ہے</string>
+    <string name="livetv_rec_min_left">%1$d منٹ باقی</string>
+    <string name="livetv_rec_watched">دیکھا ہوا</string>
+    <string name="livetv_rec_mark_watched">دیکھا ہوا نشان زد کریں</string>
+    <string name="livetv_rec_mark_unwatched">نہ دیکھا ہوا نشان زد کریں</string>
 </resources>
