@@ -68,7 +68,7 @@
     <string name="sharing_cat_profiles">Profile &amp; Jugendschutz</string>
     <string name="sharing_cat_channels">Live-TV &amp; Sender</string>
     <string name="sharing_cat_guide">Programmführer &amp; Catch-up</string>
-    <string name="sharing_cat_sports">Sports</string>
+    <string name="sharing_cat_sports">Sport</string>
     <string name="sharing_cat_on_demand">On Demand</string>
     <string name="sharing_cat_home">Startseite, Menü &amp; Kalender</string>
     <string name="sharing_cat_playback">Wiedergabe</string>
@@ -81,7 +81,7 @@
     <string name="sharing_cat_short_profiles">Profile</string>
     <string name="sharing_cat_short_channels">Kanäle</string>
     <string name="sharing_cat_short_guide">Programmführer</string>
-    <string name="sharing_cat_short_sports">Sports</string>
+    <string name="sharing_cat_short_sports">Sport</string>
     <string name="sharing_cat_short_on_demand">On Demand</string>
     <string name="sharing_cat_short_home">Start &amp; Menü</string>
     <string name="sharing_cat_short_playback">Wiedergabe</string>

@@ -72,7 +72,7 @@
     <string name="home_rows_pick_vod_none">Noch keine Auf-Abruf-Kategorien. Schalte Auf Abruf für eine Playlist unter Einstellungen → Live-TV ein oder blende Gruppen unter VOD-Gruppen verwalten ein.</string>
     <string name="home_rows_pick_vod_recent">Kürzlich hinzugefügt</string>
     <string name="home_rows_pick_vod_recent_hint">Filme oder Serien</string>
-    <string name="home_rows_vod_movies">Movies</string>
+    <string name="home_rows_vod_movies">Filme</string>
     <string name="home_rows_vod_series">Serie</string>
     <string name="home_rows_nothing_to_pick">Noch nichts zu wählen.</string>
     <string name="home_rows_added">Oben auf der Startseite hinzugefügt</string>

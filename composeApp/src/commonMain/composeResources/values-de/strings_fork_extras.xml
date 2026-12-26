@@ -47,7 +47,7 @@
     <string name="settings_trakt_approval_loopback">Bestätige die App bei Trakt in deinem Browser und komm dann hierher zurück.</string>
     <string name="updates_checksum_mismatch">Das heruntergeladene Update stimmte nicht mit seiner Prüfsumme überein und wurde verworfen. Bitte versuch es noch mal.</string>
     <string name="livetv_title">Live-TV</string>
-    <string name="livetv_guide">TV-Programmführer</string>
+    <string name="livetv_guide">TV-Programm</string>
     <string name="livetv_header_search">Suchen</string>
     <string name="livetv_header_guide">Programmführer</string>
     <string name="livetv_header_settings">Optionen</string>
@@ -205,8 +205,8 @@
     <string name="livetv_field_password">Passwort</string>
     <string name="livetv_field_xmltv_url">XMLTV URL</string>
     <string name="livetv_load_embedded_epg">In der Playlist verlinkten Guide laden</string>
-    <string name="livetv_disable">Disable</string>
-    <string name="livetv_enable">Enable</string>
+    <string name="livetv_disable">Deaktivieren</string>
+    <string name="livetv_enable">Aktivieren</string>
     <string name="livetv_delete_source_message">Seine Sender und sein Programm werden aus Live-TV entfernt. Du kannst ihn später wieder hinzufügen.</string>
     <string name="livetv_updated_at">Aktualisiert %1$s</string>
     <string name="livetv_never_updated">Noch nicht heruntergeladen</string>
@@ -237,7 +237,7 @@
     <string name="livetv_clean_group_names_description">Entferne die Wörter der Sendernamen-Bereinigung (in der TV-App gesetzt) auch aus Gruppennamen, wie "| NL | Sports"</string>
     <string name="livetv_time_shifts_note">Catch-up- und Guide-Zeitverschiebungen werden für jede Playlist und jeden Guide gesetzt: Tippe unter Playlists oder Guides auf eine, um sie zu ändern.</string>
     <string name="livetv_on_demand">Auf Abruf</string>
-    <string name="livetv_vod_movies">Movies</string>
+    <string name="livetv_vod_movies">Filme</string>
     <string name="livetv_vod_series">Serie</string>
     <string name="livetv_vod_recently_added">Kürzlich hinzugefügt</string>
     <string name="livetv_vod_search_hint">Filme und Serien suchen</string>
@@ -274,7 +274,7 @@
     <string name="livetv_calendar">Kalender</string>
     <string name="livetv_calendar_all">Alle</string>
     <string name="livetv_calendar_shows">Serien</string>
-    <string name="livetv_calendar_movies">Movies</string>
+    <string name="livetv_calendar_movies">Filme</string>
     <string name="livetv_calendar_today">Heute</string>
     <string name="livetv_calendar_tomorrow">Morgen</string>
     <string name="livetv_calendar_streaming">Streaming</string>
@@ -299,7 +299,7 @@
     <string name="livetv_calendar_airing_empty">Keine neuen Folgen für heute gefunden.</string>
     <string name="livetv_calendar_recent_empty">Zuletzt wurde nichts ausgestrahlt.</string>
     <string name="livetv_calendar_following_empty">Du folgst noch nichts. Halte eine Sendung oder einen Film auf dem Kalender gedrückt und wähle Folgen.</string>
-    <string name="livetv_calendar_sports">Sports</string>
+    <string name="livetv_calendar_sports">Sport</string>
     <string name="livetv_calendar_on_tv">Auf meinem Fernseher</string>
     <string name="livetv_calendar_watch_live">Live ansehen</string>
     <string name="livetv_calendar_record">Aufnehmen</string>
@@ -335,7 +335,7 @@
     <string name="livetv_rec_catchup_save">Nach dem Ende aus dem Catch-up gespeichert</string>
     <string name="livetv_rec_keep_all">Alle behalten</string>
     <string name="livetv_rec_keep_last">Die letzten %1$d behalten</string>
-    <string name="livetv_rec_manual_title">Title</string>
+    <string name="livetv_rec_manual_title">Titel</string>
     <string name="livetv_rec_today">Heute</string>
     <string name="livetv_rec_tomorrow">Morgen</string>
     <string name="livetv_rec_tab_series">Serie</string>
@@ -366,7 +366,7 @@
     <string name="livetv_network_tips">Nutze die IP-Adresse des Computers (Namen werden oft nicht gefunden). Gib unter Windows den Ordner für diesen Benutzer mit Lesen/Schreiben frei und stelle das Netzwerk auf Privat. Außerhalb von zu Hause über Tailscale oder ein anderes VPN nutze die Adresse, die es dem Computer gibt.</string>
     <string name="livetv_network_test_save">Testen und speichern</string>
     <string name="livetv_network_save_anyway">Trotzdem speichern</string>
-    <string name="livetv_network_remove">Remove</string>
+    <string name="livetv_network_remove">Entfernen</string>
     <string name="livetv_network_checking">Ordner wird geprüft…</string>
     <string name="livetv_network_checking_vpn">Ordner wird am VPN vorbeigelassen (es verbindet neu), dann Prüfung…</string>
     <string name="livetv_network_bad_address">Gib die Adresse des Computers und den Namen des freigegebenen Ordners ein, wie %1$s</string>
@@ -405,7 +405,7 @@
     <string name="livetv_rec_exact_alarms_description">Geplante Aufnahmen starten nur pünktlich, wenn die App genaue Alarme setzen darf. Tippe, um es in den Systemeinstellungen zu erlauben.</string>
     <string name="livetv_rec_notifications">Benachrichtigungen erlauben</string>
     <string name="livetv_rec_notifications_description">Sagt dir, wenn eine Aufnahme startet, fertig ist oder fehlschlägt</string>
-    <string name="livetv_sports">Sports</string>
+    <string name="livetv_sports">Sport</string>
     <string name="livetv_sports_my_sports">Mein Sport</string>
     <string name="livetv_sports_all_events">Alle Events</string>
     <string name="livetv_sports_search">Suchen</string>
@@ -419,7 +419,7 @@
     <string name="livetv_sports_pick_teams">Wähle deine Teams</string>
     <string name="livetv_sports_picker_help">Wähle die Teams, die du in Mein Sport sehen willst.</string>
     <string name="livetv_sports_picker_search">Teams in allen Ligen suchen</string>
-    <string name="livetv_sports_picker_results">Search results</string>
+    <string name="livetv_sports_picker_results">Suchergebnisse</string>
     <string name="livetv_sports_picker_no_matches">Keine Teams passen zu deiner Suche.</string>
     <string name="livetv_sports_picker_no_teams">Für diese Liga sind keine Teams verfügbar.</string>
     <string name="livetv_sports_picker_no_leagues">Keine Team-Ligen verfügbar.</string>
@@ -565,7 +565,7 @@
     <string name="livetv_fix_match_year">Jahr</string>
     <string name="livetv_fix_match_all">Alle</string>
     <string name="livetv_fix_match_shows">Serien</string>
-    <string name="livetv_fix_match_movies">Movies</string>
+    <string name="livetv_fix_match_movies">Filme</string>
     <string name="livetv_fix_match_show">Show</string>
     <string name="livetv_fix_match_movie">Film</string>
     <string name="livetv_fix_match_current">Aktuell</string>

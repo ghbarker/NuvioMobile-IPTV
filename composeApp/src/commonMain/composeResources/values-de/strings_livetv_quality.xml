@@ -15,7 +15,7 @@
     <string name="quality_low_groups_title">Release-Gruppen geringer Qualität</string>
     <string name="quality_low_groups_subtitle">Gruppen, die für schlechte oder gefälschte Releases bekannt sind (Liste von TRaSH Guides).</string>
     <string name="quality_low_groups_push_down">Ans Ende verschieben</string>
-    <string name="quality_low_groups_hide">Hide</string>
+    <string name="quality_low_groups_hide">Ausblenden</string>
     <string name="quality_low_groups_normal">Wie die anderen behandeln</string>
     <string name="quality_trusted_groups_title">Vertrauenswürdige Release-Gruppen</string>
     <string name="quality_trusted_groups_subtitle">Beste zuerst. Beginnt mit der Liste von TRaSH Guides. Leere sie, um diese Liste zurückzubekommen.</string>

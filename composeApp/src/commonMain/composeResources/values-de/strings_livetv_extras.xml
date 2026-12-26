@@ -42,8 +42,8 @@
         <item quantity="other">%1$d Spiele</item>
     </plurals>
     <plurals name="livetv_sports_showing_leagues">
-        <item quantity="one">%1$d Liga wird angezeigt</item>
-        <item quantity="other">%1$d Ligen werden angezeigt</item>
+        <item quantity="one">%1$d Liga</item>
+        <item quantity="other">%1$d Ligen</item>
     </plurals>
     <string name="livetv_sports_not_on_channels">Nicht auf deinen Sendern</string>
     <string name="livetv_sports_you_follow_team">Du folgst diesem Team</string>
@@ -657,7 +657,7 @@
     <string name="livetv_captions_cc4">Untertitel (CC4)</string>
     <string name="livetv_captions_digital">Untertitel (digital)</string>
     <string name="livetv_account_banned">Gesperrt</string>
-    <string name="livetv_account_disabled">Disabled</string>
+    <string name="livetv_account_disabled">Deaktiviert</string>
     <string name="livetv_account_expired">Abgelaufen</string>
     <string name="livetv_account_trial">Testphase</string>
     <string name="livetv_guide_my_group">Meine Gruppe</string>
