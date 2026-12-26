@@ -23,10 +23,12 @@ import kotlin.concurrent.Volatile
 internal class SportsMatcher(private val db: GuideSearch = GuideSearch.Store) {
     /** Other-alphabet team names, chosen by what the guide and channel list are written in. */
     private var foreign = SportsForeignNames.NONE
-    private var foreignRead: Pair<Long, Long>? = null
+    private var foreignRead: Pair<Long, Int>? = null
 
-    private fun chooseLanguages(channels: List<LiveChannel>, fingerprint: Long) {
+    private fun chooseLanguages(channels: Collection<LiveChannel>) {
         val revision = db.revision()
+        // The same channels in any order: the game search and the guide-only search share one read.
+        val fingerprint = channels.mapTo(HashSet()) { it.key to it.name }.hashCode()
         if (revision != 0L && foreignRead == revision to fingerprint) return
         val seen = HashSet<SportsScript>()
         channels.forEach { SportsForeignNames.scriptsIn(it.name, seen) }
@@ -220,7 +222,7 @@ internal class SportsMatcher(private val db: GuideSearch = GuideSearch.Store) {
                 selected.startMs <= (ev.endMs ?: ev.startMs) + 24 * HOUR
         } else wanted
         val multiEvents = peers.filter { it.id in noStart && it.source != EventSource.GUIDE }
-        chooseLanguages(input.channels, nd0.fingerprint)
+        chooseLanguages(input.channels)
         val terms = (teamEvents + guideFights + multiEvents).distinctBy { it.id }.associate { ev -> ev.id to termsInGuideLanguages(ev) }
 
         // Tournaments and race weekends running at the same time (several tennis events, two golf
@@ -570,7 +572,7 @@ internal class SportsMatcher(private val db: GuideSearch = GuideSearch.Store) {
         channels: Map<String, LiveChannel>,
         shiftMs: Long
     ): List<GuideCandidate> {
-        runCatching { chooseLanguages(channels.values.toList(), channels.keys.fold(channels.size.toLong()) { h, k -> h * 31 + k.hashCode() }) }
+        runCatching { chooseLanguages(channels.values) }
         val english = leagues.flatMap { l -> l.guideWords.map { it to l } }
         val foreignWords = foreign.guideWords(leagues)
         val leagueWords = english + foreignWords
