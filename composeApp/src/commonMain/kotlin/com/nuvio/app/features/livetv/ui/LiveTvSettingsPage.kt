@@ -1,5 +1,10 @@
 package com.nuvio.app.features.livetv.ui
 
+import com.nuvio.app.features.livetv.record.hevcSkipReasonResource
+import nuvio.composeapp.generated.resources.livetv_sports_design_gradient
+import nuvio.composeapp.generated.resources.livetv_sports_design_split
+import nuvio.composeapp.generated.resources.livetv_sports_design_ghost
+import nuvio.composeapp.generated.resources.livetv_sports_design_studio
 import com.nuvio.app.features.livetv.model.LiveSubtitleAppearance
 import com.nuvio.app.features.player.liveSubtitleValueLabel
 import nuvio.composeapp.generated.resources.livetv_account_banned
@@ -627,6 +632,17 @@ import nuvio.composeapp.generated.resources.livetv_ui_zone_us_central
 import nuvio.composeapp.generated.resources.livetv_ui_zone_us_eastern
 import nuvio.composeapp.generated.resources.livetv_ui_zone_us_mountain
 import nuvio.composeapp.generated.resources.livetv_ui_zone_us_pacific
+import nuvio.composeapp.generated.resources.livetv_lc_corner_card
+import nuvio.composeapp.generated.resources.livetv_lc_corner_card_desc
+import nuvio.composeapp.generated.resources.livetv_lc_pin
+import nuvio.composeapp.generated.resources.livetv_lc_pinned
+import nuvio.composeapp.generated.resources.livetv_lc_pinned_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_home
+import nuvio.composeapp.generated.resources.livetv_lc_preview_home_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_muted
+import nuvio.composeapp.generated.resources.livetv_lc_preview_muted_desc
+import nuvio.composeapp.generated.resources.livetv_lc_preview_no_timer
+import nuvio.composeapp.generated.resources.livetv_lc_preview_stop
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.StringResource
 
@@ -1127,16 +1143,16 @@ internal fun LiveTvSettingsBody(
                 SettingsGroupDivider(isTablet = isTablet)
                 if (com.nuvio.app.features.livetv.multiview.isMultiviewSupported) {
                     SettingsSwitchRow(
-                        title = "Preview Home channels on long press",
-                        description = "Hold a channel to preview it. With this off, use Preview channel in its menu.",
+                        title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_home),
+                        description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_home_desc),
                         checked = settings.previewHomeChannels,
                         isTablet = isTablet,
                         onCheckedChange = { on -> update { it.copy(previewHomeChannels = on) } },
                     )
                     SettingsGroupDivider(isTablet = isTablet)
                     SettingsSwitchRow(
-                        title = "Start Home previews muted",
-                        description = "You can change the sound in the preview.",
+                        title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_muted),
+                        description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_muted_desc),
                         checked = settings.muteHomePreview,
                         isTablet = isTablet,
                         onCheckedChange = { on -> update { it.copy(muteHomePreview = on) } },
@@ -1498,7 +1514,7 @@ internal fun LiveTvSettingsBody(
                     title = stringResource(Res.string.mobile_card_design),
                     description = stringResource(Res.string.mobile_card_design_desc),
                     isTablet = isTablet,
-                    trailingContent = { ValueLabel(sports.cardDesign.replaceFirstChar { it.uppercase() }) },
+                    trailingContent = { ValueLabel(cardDesignLabel(sports.cardDesign)) },
                     onClick = { dialog = LiveDialog.CardDesign },
                 )
                 SettingsGroupDivider(isTablet = isTablet)
@@ -1529,16 +1545,16 @@ internal fun LiveTvSettingsBody(
                 )
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsSwitchRow(
-                    title = "Game corner card",
-                    description = "Show the current game when Live TV controls are open.",
+                    title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_corner_card),
+                    description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_corner_card_desc),
                     checked = sports.cornerCard != false,
                     isTablet = isTablet,
                     onCheckedChange = { on -> SportsRepository.updateSettings { it.copy(cornerCard = on) } },
                 )
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsSwitchRow(
-                    title = "Pinned scores",
-                    description = "Pin up to three live games from their game pages during playback.",
+                    title = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_pinned),
+                    description = org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_pinned_desc),
                     checked = sports.pinnedScores != false,
                     isTablet = isTablet,
                     onCheckedChange = { on -> SportsRepository.updateSettings { it.copy(pinnedScores = on) } },
@@ -1715,7 +1731,8 @@ internal fun LiveTvSettingsBody(
             SettingsGroup(isTablet = isTablet) {
                 SettingsNavigationRow(
                     title = stringResource(Res.string.livetv_rec_optimization),
-                    description = conversionUnavailable ?: stringResource(Res.string.livetv_rec_optimization_description),
+                    description = conversionUnavailable?.let { code -> hevcSkipReasonResource(code)?.let { stringResource(it) } ?: code }
+                        ?: stringResource(Res.string.livetv_rec_optimization_description),
                     isTablet = isTablet,
                     trailingContent = { ValueLabel(if (settings.recordingOptimization == "HEVC") "HEVC" else stringResource(Res.string.livetv_rec_optimization_off)) },
                     onClick = { dialog = LiveDialog.RecordOptimization },
@@ -2329,7 +2346,7 @@ internal fun LiveTvSettingsBody(
         ) { v -> update { it.copy(onDemandStreamsPosition = v) } }
         LiveDialog.VodDefaultSort -> ChoiceDialog(
             title = stringResource(Res.string.livetv_vod_default_sort),
-            options = VodSort.entries.map { it to it.label },
+            options = VodSort.entries.map { it to stringResource(it.labelRes) },
             selected = VodSort.parse(settings.vodDefaultSort) ?: VodSort.DEFAULT,
             onDismiss = close,
         ) { v -> update { it.copy(vodDefaultSort = VodSort.encode(v)) } }
@@ -2512,7 +2529,7 @@ internal fun LiveTvSettingsBody(
         }
         LiveDialog.CardDesign -> ChoiceDialog(
             title = stringResource(Res.string.mobile_card_design),
-            options = listOf("gradient", "split", "ghost", "studio").map { key -> key to key.replaceFirstChar { it.uppercase() } },
+            options = listOf("gradient", "split", "ghost", "studio").map { key -> key to cardDesignLabel(key) },
             selected = sports.cardDesign,
             onDismiss = close,
         ) { v -> SportsRepository.updateSettings { it.copy(cardDesign = v) } }
@@ -3542,6 +3559,16 @@ private fun HomePreviewDuration(minutes: Int, set: (Int) -> Unit) {
     androidx.compose.material3.TextButton(onClick = {
         set(when (minutes) { 0 -> 1; 1 -> 5; 5 -> 10; 10 -> 15; 15 -> 30; else -> 0 })
     }) {
-        androidx.compose.material3.Text(if (minutes > 0) "Stop Home previews after $minutes min" else "Home previews · No timer")
+        androidx.compose.material3.Text(if (minutes > 0) org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_stop, minutes) else org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_preview_no_timer))
     }
 }
+
+@Composable
+private fun cardDesignLabel(design: String): String = stringResource(
+    when (design) {
+        "split" -> Res.string.livetv_sports_design_split
+        "ghost" -> Res.string.livetv_sports_design_ghost
+        "studio" -> Res.string.livetv_sports_design_studio
+        else -> Res.string.livetv_sports_design_gradient
+    }
+)
