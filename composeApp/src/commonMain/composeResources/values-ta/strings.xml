@@ -204,4 +204,10 @@
     <string name="livetv_xtream_lineup_url">M3U பிளேலிஸ்ட் URL (விருப்பத்தேர்வு)</string>
     <string name="livetv_xtream_lineup_description">இந்த Xtream உள்நுழைவு வழியாக இயக்கும்போது M3U-இன் சேனல் பெயர்கள், குழுக்கள் மற்றும் வரிசையைப் பயன்படுத்தவும். பொருந்தாத உள்ளீடுகள் தவிர்க்கப்படும். Xtream பட்டியலைப் பயன்படுத்த காலியாக விடவும். XMLTV இணைப்பை வழிகாட்டிகள் பகுதியில் தனியாகச் சேர்க்கவும்.</string>
     <string name="livetv_xtream_lineup_invalid_url">சரியான HTTP அல்லது HTTPS பிளேலிஸ்ட் URL-ஐ உள்ளிடவும்.</string>
+    <string name="livetv_sports_follow_league">%1$s ஐப் பின்தொடர்</string>
+    <string name="livetv_sports_following_league">%1$s ஐப் பின்தொடர்கிறீர்கள்</string>
+    <string name="livetv_rec_min_left">%1$d நிமிடம் மீதம்</string>
+    <string name="livetv_rec_watched">பார்த்தது</string>
+    <string name="livetv_rec_mark_watched">பார்த்ததாக குறி</string>
+    <string name="livetv_rec_mark_unwatched">பார்க்காததாக குறி</string>
 </resources>
