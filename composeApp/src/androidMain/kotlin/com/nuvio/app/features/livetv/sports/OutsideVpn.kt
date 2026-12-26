@@ -1,6 +1,8 @@
 package com.nuvio.app.features.livetv.sports
 
 import android.net.VpnService
+import com.nuvio.vpn.android.VpnOutsideLookup
+import okhttp3.Dns
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -21,6 +23,13 @@ internal object OutsideVpn {
     private val marker: VpnService? by lazy { runCatching { VpnService() }.getOrNull() }
 
     private val plain: SocketFactory = SocketFactory.getDefault()
+
+    /** Lookups for those connections: under the VPN too ([VpnOutsideLookup]), else the [normal] way. */
+    fun lookup(normal: Dns, outside: (String) -> List<InetAddress>? = VpnOutsideLookup::lookup): Dns =
+        object : Dns {
+            override fun lookup(hostname: String): List<InetAddress> =
+                outside(hostname)?.takeIf { it.isNotEmpty() } ?: normal.lookup(hostname)
+        }
 
     val socketFactory: SocketFactory = object : SocketFactory() {
         override fun createSocket(): Socket = outside(plain.createSocket())
