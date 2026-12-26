@@ -773,7 +773,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                         it.copy(
                             isBuffering = false,
                             isPlaying = false,
-                            error = error.message ?: "This track couldn't be played."
+                            error = error.message
+                                ?: appContext?.getString(com.nuvio.mobilemedia.R.string.mcode_this_track_couldn_t_be_played) ?: "This track couldn't be played."
                         )
                     }
                 }

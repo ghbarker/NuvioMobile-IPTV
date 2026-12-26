@@ -1,5 +1,7 @@
 package com.nuvio.app.features.livetv.ui.sports
 
+import nuvio.composeapp.generated.resources.livetv_lc_pin
+import nuvio.composeapp.generated.resources.livetv_lc_unpin
 import com.nuvio.app.features.livetv.ui.liveTvSideInsets
 import com.nuvio.app.features.livetv.ui.localizedGuideTitle
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -735,7 +737,7 @@ private fun GameBody(ev: SportsEvent, gameActions: SportsActions, active: Boolea
                     val pinned by SportsLive.pins.collectAsStateWithLifecycle()
                     val selected = ev.id in pinned.visible(profileId, settings)
                     androidx.compose.material3.TextButton(onClick = { SportsLive.toggleScore(profileId, ev.id) }) {
-                        Text(if (selected) "Unpin score" else "Pin score during playback")
+                        Text(if (selected) org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_unpin) else org.jetbrains.compose.resources.stringResource(nuvio.composeapp.generated.resources.Res.string.livetv_lc_pin))
                     }
                 }
                 if (main != null || (isMultiviewSupported && ev.state == GameState.LIVE)) {
