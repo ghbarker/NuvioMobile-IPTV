@@ -306,7 +306,7 @@
     <string name="livetv_rec_problem_connection_open_failed">Не удалось открыть соединение для записи</string>
     <string name="livetv_rec_dir_not_owned">Каталог записей принадлежит не этому устройству</string>
     <string name="livetv_rec_prepare_before_playback">Подготовьте эту запись перед воспроизведением</string>
-    <string name="livetv_manage_your_group">Ваша группа</string>
+    <string name="livetv_manage_your_group">"Ваша группа"</string>
     <string name="livetv_sports_playoff_line">Линия плей-офф</string>
     <string name="livetv_sports_playoffs">Плей-офф</string>
     <string name="livetv_sports_play_in">Плей-ин</string>
