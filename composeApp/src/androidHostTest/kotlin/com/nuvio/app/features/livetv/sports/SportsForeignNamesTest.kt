@@ -117,14 +117,20 @@ class SportsForeignNamesTest {
     /** The sports with no score schedule are found by the guide's own words for them. */
     @Test fun dartsAndSnookerInHebrewRussianAndKoreanGuides() {
         val titles = listOf("דארטס: אליפות העולם, שידור חי", "Снукер. Чемпионат Британии. Прямая трансляция",
-            "다트 세계 선수권 생중계", "ליגת הרוגבי - שידור חי", "חדשות הערב, שידור חי", "תקציר: דארטס")
+            "다트 세계 선수권 생중계", "ליגת הרוגבי - שידור חי", "חדשות הערב, שידור חי", "תקציר: דארטס",
+            "אליפות העולם בדארטס, שידור חי", "Чемпионат мира по снукеру. Прямая трансляция")
         val guide = GuideSearch.InMemory(titles.indices.associate { "guide-$it" to listOf(EpgProgram(now, now + 3 * hour, titles[it])) })
         val matcher = SportsMatcher(guide)
         val leagues = SportsCatalog.all.filter { it.guideOnly }
         val candidates = matcher.guideCandidates(now - hour, now + 24 * hour, leagues, emptyList(),
             channels(titles.size).associateBy { it.key }, 0)
         val found = matcher.guideEvents(candidates, SportsGuideTitleExclusions(emptyList()), now)
-        assertEquals(listOf("guide/darts", "guide/darts", "guide/rugby-league", "guide/snooker"), found.map { it.leagueId }.sorted())
+        // Every one of them by its own title, however many games they were grouped into.
+        val byTitle = found.flatMap { event -> event.guideHits.map { it.second.title to event.leagueId } }.toMap()
+        assertEquals(mapOf("דארטס: אליפות העולם, שידור חי" to "guide/darts", "다트 세계 선수권 생중계" to "guide/darts",
+            "אליפות העולם בדארטס, שידור חי" to "guide/darts", "ליגת הרוגבי - שידור חי" to "guide/rugby-league",
+            "Снукер. Чемпионат Британии. Прямая трансляция" to "guide/snooker",
+            "Чемпионат мира по снукеру. Прямая трансляция" to "guide/snooker"), byTitle)
     }
 
     @Test fun everyNamesFileLoads() {
