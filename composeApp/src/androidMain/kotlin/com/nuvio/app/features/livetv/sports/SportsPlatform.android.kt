@@ -23,6 +23,8 @@ internal actual object SportsPlatform {
             .retryOnConnectionFailure(true)
             // Outside the app's VPN: ESPN turns many VPN addresses away (HTTP 403), and scores aren't private.
             .socketFactory(OutsideVpn.socketFactory)
+            // Test build only: made-up games from the test server (adb reverse tcp:8124 tcp:8124).
+            .addInterceptor(MadeUpGames)
             .build()
     }
 
