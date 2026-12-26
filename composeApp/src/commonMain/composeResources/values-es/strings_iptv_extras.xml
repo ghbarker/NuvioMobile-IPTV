@@ -59,7 +59,7 @@
     <string name="iptv_sports_open">Abierto</string>
     <string name="iptv_sports_play_full_replay">Ver repetición completa</string>
     <string name="iptv_sports_no_games_known">Aún no se conocen partidos.</string>
-    <string name="iptv_sports_add_playlist_hint">Añade una lista en los ajustes de Live TV para ver partidos.</string>
+    <string name="iptv_sports_add_playlist_hint">Añade una lista en los ajustes de TV en directo para ver partidos.</string>
     <string name="iptv_sports_pick_network_or_team">Elige una cadena o un equipo, y sus partidos usarán %1$s a partir de ahora.</string>
     <string name="iptv_sports_channel_not_used">%1$s no se usará para este partido</string>
     <string name="iptv_sports_region_hint">Muestra primero los canales de esa región en cada partido (útil para los comentarios en tu idioma).</string>

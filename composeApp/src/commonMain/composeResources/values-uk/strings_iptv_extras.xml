@@ -59,7 +59,7 @@
     <string name="iptv_sports_open">Відкрити</string>
     <string name="iptv_sports_play_full_replay">Відтворити повний повтор</string>
     <string name="iptv_sports_no_games_known">Ігор поки невідомо.</string>
-    <string name="iptv_sports_add_playlist_hint">Додайте плейлист у налаштуваннях Live TV, щоб дивитися ігри.</string>
+    <string name="iptv_sports_add_playlist_hint">Додайте плейлист у налаштуваннях «Пряме ТБ», щоб дивитися ігри.</string>
     <string name="iptv_sports_pick_network_or_team">Виберіть мережу або команду, і їхні ігри відтепер також використовуватимуть %1$s.</string>
     <string name="iptv_sports_channel_not_used">%1$s не використовуватиметься для цієї гри</string>
     <string name="iptv_sports_region_hint">Показує канали цього регіону першими для кожної гри (зручно для коментарів вашою мовою).</string>

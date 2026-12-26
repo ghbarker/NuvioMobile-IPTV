@@ -59,7 +59,7 @@
     <string name="iptv_sports_open">مفتوح</string>
     <string name="iptv_sports_play_full_replay">تشغيل الإعادة كاملة</string>
     <string name="iptv_sports_no_games_known">لا توجد مباريات معروفة بعد.</string>
-    <string name="iptv_sports_add_playlist_hint">أضف قائمة تشغيل في إعدادات Live TV لمشاهدة المباريات.</string>
+    <string name="iptv_sports_add_playlist_hint">أضف قائمة تشغيل في إعدادات البث المباشر لمشاهدة المباريات.</string>
     <string name="iptv_sports_pick_network_or_team">اختر شبكة أو فريقًا، وستستخدم مبارياتهم %1$s أيضًا من الآن فصاعدًا.</string>
     <string name="iptv_sports_channel_not_used">لن يُستخدم %1$s لهذه المباراة</string>
     <string name="iptv_sports_region_hint">يعرض قنوات تلك المنطقة أولًا لكل مباراة (مفيد للتعليق بلغتك).</string>

@@ -2667,8 +2667,8 @@
     <string name="livetv_calendar_phone_plans_waiting">Изчакване на справочника</string>
     <string name="livetv_calendar_phone_plans_write_failed">Задачата не може да бъде запазена; планът е запазен</string>
     <string name="livetv_playlist_rename_error">Този плейлист не може да бъде преименуван. Опитайте отново.</string>
-    <string name="streams_notice_addons_retrying">Добавките не отговориха, затова е показано само On Demand. Нов опит…</string>
-    <string name="streams_notice_addons_failed">Добавките не отговориха, затова е показано само On Demand. Натиснете Опресни, за да опитате отново.</string>
+    <string name="streams_notice_addons_retrying">Добавките не отговориха, затова е показано само По заявка. Нов опит…</string>
+    <string name="streams_notice_addons_failed">Добавките не отговориха, затова е показано само По заявка. Натиснете Опресни, за да опитате отново.</string>
     <string name="livetv_xtream_backup_hosts">Резервни сървъри (по избор, разделени със запетая)</string>
     <string name="livetv_xtream_backup_hosts_error">Въведете до пет HTTP или HTTPS адреса на сървъри без данни за вход и параметри на заявка.</string>
     <string name="livetv_xtream_lineup_title">Списък с канали</string>

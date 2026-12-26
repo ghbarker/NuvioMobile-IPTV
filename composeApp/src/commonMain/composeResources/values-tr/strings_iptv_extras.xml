@@ -59,7 +59,7 @@
     <string name="iptv_sports_open">Açık</string>
     <string name="iptv_sports_play_full_replay">Tam tekrarı oynat</string>
     <string name="iptv_sports_no_games_known">Henüz bilinen maç yok.</string>
-    <string name="iptv_sports_add_playlist_hint">Maçları izlemek için Live TV ayarlarından bir oynatma listesi ekle.</string>
+    <string name="iptv_sports_add_playlist_hint">Maçları izlemek için Canlı TV ayarlarından bir oynatma listesi ekle.</string>
     <string name="iptv_sports_pick_network_or_team">Bir kanal veya takım seç; bundan sonra onların maçları da %1$s kullanır.</string>
     <string name="iptv_sports_channel_not_used">%1$s bu maç için kullanılmayacak</string>
     <string name="iptv_sports_region_hint">Her maçta o bölgenin kanallarını önce gösterir (kendi dilinde anlatım için kullanışlıdır).</string>

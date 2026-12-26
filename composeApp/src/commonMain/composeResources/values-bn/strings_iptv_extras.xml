@@ -59,7 +59,7 @@
     <string name="iptv_sports_open">খুলুন</string>
     <string name="iptv_sports_play_full_replay">পুরো রিপ্লে চালান</string>
     <string name="iptv_sports_no_games_known">এখনো কোনো খেলা জানা নেই।</string>
-    <string name="iptv_sports_add_playlist_hint">খেলা দেখতে Live TV সেটিংসে একটি প্লেলিস্ট যোগ করুন।</string>
+    <string name="iptv_sports_add_playlist_hint">খেলা দেখতে লাইভ টিভি সেটিংসে একটি প্লেলিস্ট যোগ করুন।</string>
     <string name="iptv_sports_pick_network_or_team">একটি নেটওয়ার্ক বা দল বাছুন, তাহলে তাদের খেলায় এখন থেকে %1$s-ও ব্যবহার হবে।</string>
     <string name="iptv_sports_channel_not_used">এই খেলায় %1$s ব্যবহার হবে না</string>
     <string name="iptv_sports_region_hint">প্রতিটি খেলায় প্রথমে সেই অঞ্চলের চ্যানেলগুলো দেখায় (আপনার ভাষায় ধারাভাষ্যের জন্য কাজে লাগে)।</string>

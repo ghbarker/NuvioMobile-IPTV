@@ -59,7 +59,7 @@
     <string name="iptv_sports_open">کھولیں</string>
     <string name="iptv_sports_play_full_replay">مکمل دوبارہ نشر چلائیں</string>
     <string name="iptv_sports_no_games_known">ابھی کوئی میچ معلوم نہیں۔</string>
-    <string name="iptv_sports_add_playlist_hint">میچز دیکھنے کے لیے Live TV کی ترتیبات میں پلے لسٹ شامل کریں۔</string>
+    <string name="iptv_sports_add_playlist_hint">میچز دیکھنے کے لیے لائیو TV کی ترتیبات میں پلے لسٹ شامل کریں۔</string>
     <string name="iptv_sports_pick_network_or_team">کوئی نیٹ ورک یا ٹیم چنیں، اور اب سے ان کے میچز بھی %1$s استعمال کریں گے۔</string>
     <string name="iptv_sports_channel_not_used">%1$s اس میچ کے لیے استعمال نہیں ہوگا</string>
     <string name="iptv_sports_region_hint">ہر میچ کے لیے اس علاقے کے چینلز پہلے دکھاتا ہے (آپ کی زبان میں کمنٹری کے لیے کارآمد)۔</string>

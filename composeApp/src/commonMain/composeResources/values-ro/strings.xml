@@ -2138,8 +2138,8 @@
     <string name="livetv_calendar_phone_plans_waiting">Se așteaptă ghidul</string>
     <string name="livetv_calendar_phone_plans_write_failed">Sarcina nu a putut fi salvată; plan păstrat</string>
     <string name="livetv_playlist_rename_error">Playlistul nu a putut fi redenumit. Încearcă din nou.</string>
-    <string name="streams_notice_addons_retrying">Suplimentele nu au răspuns, așa că apare doar On Demand. Se reîncearcă…</string>
-    <string name="streams_notice_addons_failed">Suplimentele nu au răspuns, așa că apare doar On Demand. Apasă Reîmprospătează pentru a încerca din nou.</string>
+    <string name="streams_notice_addons_retrying">Suplimentele nu au răspuns, așa că apare doar La cerere. Se reîncearcă…</string>
+    <string name="streams_notice_addons_failed">Suplimentele nu au răspuns, așa că apare doar La cerere. Apasă Reîmprospătează pentru a încerca din nou.</string>
     <string name="livetv_xtream_backup_hosts">Servere de rezervă (opțional, separate prin virgulă)</string>
     <string name="livetv_xtream_backup_hosts_error">Introdu până la cinci adrese de server HTTP sau HTTPS fără date de autentificare sau parametri de interogare.</string>
     <string name="livetv_xtream_lineup_title">Listă de canale</string>

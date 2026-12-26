@@ -59,7 +59,7 @@
     <string name="iptv_sports_tab_leaderboard">順位表</string>
     <string name="iptv_sports_play_full_replay">フルリプレイを再生</string>
     <string name="iptv_sports_no_games_known">試合はまだ分かりません。</string>
-    <string name="iptv_sports_add_playlist_hint">試合を見るには、Live TVの設定でプレイリストを追加してください。</string>
+    <string name="iptv_sports_add_playlist_hint">試合を見るには、ライブTVの設定でプレイリストを追加してください。</string>
     <string name="iptv_sports_pick_network_or_team">ネットワークまたはチームを選ぶと、その後の試合でも%1$sを使います。</string>
     <string name="iptv_sports_channel_not_used">この試合には%1$sを使いません</string>
     <string name="iptv_sports_region_hint">その地域のチャンネルをすべての試合で先に表示します（自分の言語の実況に便利です）。</string>

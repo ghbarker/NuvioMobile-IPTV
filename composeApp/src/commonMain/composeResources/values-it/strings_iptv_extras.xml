@@ -59,7 +59,7 @@
     <string name="iptv_sports_tab_leaderboard">Classifica</string>
     <string name="iptv_sports_play_full_replay">Riproduci il replay integrale</string>
     <string name="iptv_sports_no_games_known">Ancora nessuna partita conosciuta.</string>
-    <string name="iptv_sports_add_playlist_hint">Aggiungi una playlist nelle impostazioni Live TV per guardare le partite.</string>
+    <string name="iptv_sports_add_playlist_hint">Aggiungi una playlist nelle impostazioni TV in diretta per guardare le partite.</string>
     <string name="iptv_sports_pick_network_or_team">Scegli una rete o una squadra e d'ora in poi anche le loro partite useranno %1$s.</string>
     <string name="iptv_sports_channel_not_used">%1$s non verrà usata per questa partita</string>
     <string name="iptv_sports_region_hint">Mostra prima i canali di quella regione per ogni partita (utile per la telecronaca nella tua lingua).</string>

@@ -59,7 +59,7 @@
     <string name="iptv_sports_open">Nyitott</string>
     <string name="iptv_sports_play_full_replay">Teljes visszajátszás lejátszása</string>
     <string name="iptv_sports_no_games_known">Még nincsenek ismert mérkőzések.</string>
-    <string name="iptv_sports_add_playlist_hint">Adj hozzá egy lejátszási listát a Live TV beállításaiban a mérkőzések nézéséhez.</string>
+    <string name="iptv_sports_add_playlist_hint">Adj hozzá egy lejátszási listát a Élő TV beállításaiban a mérkőzések nézéséhez.</string>
     <string name="iptv_sports_pick_network_or_team">Válassz egy hálózatot vagy egy csapatot, és a mérkőzéseik ezentúl a(z) %1$s csatornát is használják.</string>
     <string name="iptv_sports_channel_not_used">A(z) %1$s nem lesz használva ehhez a mérkőzéshez</string>
     <string name="iptv_sports_region_hint">Minden mérkőzésnél először az adott régió csatornáit mutatja (hasznos, ha a saját nyelveden szeretnéd a közvetítést).</string>

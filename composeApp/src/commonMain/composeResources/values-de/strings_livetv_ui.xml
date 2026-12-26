@@ -88,7 +88,7 @@
     <string name="livetv_ui_syncpart_favorites">Favoriten und Gruppen</string>
     <string name="livetv_ui_syncpart_favorites_desc">Lieblingssender, ausgeblendete Sender und Gruppenreihenfolge.</string>
     <string name="livetv_ui_syncpart_home_rows">Reihen auf der Startseite</string>
-    <string name="livetv_ui_syncpart_home_rows_desc">Live-TV-, Sports- und On-Demand-Reihen, die du zur Startseite hinzugefügt hast. Auch mit deinen TVs geteilt.</string>
+    <string name="livetv_ui_syncpart_home_rows_desc">Live-TV-, Sports- und Auf-Abruf-Reihen, die du zur Startseite hinzugefügt hast. Auch mit deinen TVs geteilt.</string>
     <string name="livetv_ui_syncpart_sports">Sports</string>
     <string name="livetv_ui_syncpart_sports_desc">Gefolgte Teams und Ligen und deine Ligenliste.</string>
     <string name="livetv_ui_syncpart_calendar">Kalender</string>
