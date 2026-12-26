@@ -203,8 +203,10 @@ object YouTubeAccountScopes {
         active(scope) && slot == SharedSignIn.SHARED
     }
 
-    /** Whether [scope] can offer to share: temporary profiles keep their sign-in to themselves. */
-    fun canShare(scope: AccountScope): Boolean = synchronized(lock) { active(scope) && (owner ?: 0) > 0 }
+    /** Whether [scope] can offer "Applies to"; see [SharedSignIn.canShare]. */
+    fun canShare(context: Context, scope: AccountScope): Boolean = synchronized(lock) {
+        active(scope) && signIns(store(context)).canShare(owner ?: 0)
+    }
 
     /** Makes [scope]'s sign-in apply to all profiles, or to this profile only. */
     fun setShared(context: Context, scope: AccountScope, shared: Boolean) {
@@ -214,6 +216,7 @@ object YouTubeAccountScopes {
             val profile = owner?.takeIf { it > 0 } ?: return
             val signedIn = saved ?: return
             val signIns = signIns(store(context))
+            if (shared && !signIns.canShare(profile)) return
             if (shared) signIns.share(profile, signedIn) else signIns.keep(profile, signedIn)
             slot = if (shared) SharedSignIn.SHARED else profile
         }

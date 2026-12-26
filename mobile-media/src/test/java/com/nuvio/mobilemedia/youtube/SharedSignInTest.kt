@@ -1,7 +1,9 @@
 package com.nuvio.mobilemedia.youtube
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SharedSignInTest {
@@ -33,6 +35,18 @@ class SharedSignInTest {
         assertEquals("one", saved[2])
         assertEquals(1, signIns.slotFor(1))
         assertNull(saved[SharedSignIn.SHARED])
+    }
+
+    @Test fun `a second sign-in cannot take over the shared one`() {
+        saved[1] = "one"
+        saved[2] = "two"
+        signIns.share(1, "one")
+        assertFalse(signIns.canShare(2))
+        signIns.share(2, "two")
+        assertEquals("one", saved[SharedSignIn.SHARED])
+        assertEquals("two", saved[2])
+        assertTrue(signIns.canShare(1))
+        assertTrue(signIns.canShare(3))
     }
 
     @Test fun `temporary profiles never share`() {

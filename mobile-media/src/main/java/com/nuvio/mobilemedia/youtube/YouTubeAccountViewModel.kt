@@ -105,7 +105,7 @@ class YouTubeAccountViewModel(
             val currentName = current?.name?.takeIf(String::isNotBlank)
                 ?: current?.email?.takeIf(String::isNotBlank)
             val shared = YouTubeAccountScopes.isShared(scope)
-            val canShare = YouTubeAccountScopes.canShare(scope)
+            val canShare = YouTubeAccountScopes.canShare(context, scope)
             _state.update {
                 it.copy(
                     signedIn = signed, checked = true, accountName = currentName, accounts = items,

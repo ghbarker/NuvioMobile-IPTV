@@ -19,8 +19,16 @@ internal class SharedSignIn(
     fun slotFor(profile: Int): Int =
         if (profile > 0 && read(profile) == null && read(SHARED) != null) SHARED else profile
 
-    /** [profile]'s sign-in applies to every profile without one of its own, replacing an earlier shared one. */
+    /**
+     * Whether [profile] can change who its sign-in applies to. Only one sign-in is shared at a time, so a
+     * profile with its own can't take that place from another.
+     */
+    fun canShare(profile: Int): Boolean =
+        profile > 0 && (slotFor(profile) == SHARED || read(SHARED) == null)
+
+    /** [profile]'s sign-in applies to every profile without one of its own. */
     fun share(profile: Int, signIn: String) {
+        if (!canShare(profile)) return
         // Written before the profile's copy goes, so a failure in between loses nothing.
         write(SHARED, signIn)
         write(profile, null)
