@@ -1,0 +1,40 @@
+name: CI phone test app (temporary)
+on:
+  push:
+    branches: ["ci/phone-testapp-*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.3"
+          cache-dependency-path: vpn-android/native/go.sum
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Make sure CMake 3.22.1 is installed
+        run: |
+          if [ ! -x "$ANDROID_HOME/cmake/3.22.1/bin/cmake" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;3.22.1" || test "${PIPESTATUS[1]}" = 0
+          fi
+      - name: Write app keys (none)
+        uses: ./.github/actions/app-keys
+      - name: Build the debug APK
+        run: |
+          chmod +x gradlew
+          sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx8192M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m/; s/^kotlin\.daemon\.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx5120M/' gradle.properties
+          echo 'org.gradle.workers.max=3' >> gradle.properties
+          ./gradlew :androidApp:assembleFullDebug --stacktrace
+          ls -la androidApp/build/outputs/apk/full/debug
+          sha256sum androidApp/build/outputs/apk/full/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-testapp
+          path: androidApp/build/outputs/apk/full/debug/*.apk
+          if-no-files-found: error
