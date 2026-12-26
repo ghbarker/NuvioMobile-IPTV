@@ -205,7 +205,7 @@ androidComponents {
         }
     }
     onVariants(selector().withBuildType("debug")) { variant ->
-        variant.applicationId.set("com.nuvio.livetv.mobile.debug")
+        variant.applicationId.set("com.nuvio.devicetest.phonelang")
     }
     onVariants(selector().withBuildType("benchmark")) { variant ->
         variant.applicationId.set("com.nuviodebug.com")
