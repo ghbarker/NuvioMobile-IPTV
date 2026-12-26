@@ -426,7 +426,8 @@ internal object LiveTvDriveSync {
             else merge(base, local = projectXtreamBackupHosts(prefs.exportForSync()), remote = remoteData, localWinsWithoutBase = false, removedHere = prefs.removedSourceIds())
             if (current !== connection) return@runCatching false
             // The first restore after signing in replaces this phone's setup: keep a copy of it first.
-            if (onlyIfExists) {
+            // "First" also covers a sign-in whose restore failed and is tried again on a later start.
+            if (onlyIfExists || store.getLong(KEY_LAST_SYNC) == 0L) {
                 val saved = withContext(Dispatchers.Default) { LiveTvAutoBackups.save("restoring from Google Drive") }
                 if (current !== connection) return@runCatching false
                 if (!saved) {

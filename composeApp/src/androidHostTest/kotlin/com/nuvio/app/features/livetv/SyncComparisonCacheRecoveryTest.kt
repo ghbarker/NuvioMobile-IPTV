@@ -158,6 +158,17 @@ class SyncComparisonCacheRecoveryTest {
         assertNotNull(LiveTvDriveSync.state.value.message)
     }
 
+    @Test fun aFirstRestoreTriedAgainOnALaterStartBacksThisPhoneUpFirst() {
+        prepareDrive()
+        mockkObject(LiveTvAutoBackups)
+        every { LiveTvAutoBackups.save(any(), any()) } returns false
+        val copy = envelope(remote()).toString()
+        coEvery { LiveTvDriveHttp.request(any(), any(), any(), any(), any()) } returns DriveHttpResponse(200, copy)
+        suspendInvoke<Boolean>(LiveTvDriveSync, "pull", false, false, false)
+        verify(exactly = 1) { LiveTvAutoBackups.save(any(), any()) }
+        assertTrue(applied.isEmpty())
+    }
+
     private fun signInOverADriveCopy(backup: () -> Boolean): List<String> {
         prepareDrive()
         mockkObject(LiveTvAutoBackups)
@@ -345,6 +356,8 @@ class SyncComparisonCacheRecoveryTest {
 
     @Test fun automaticDrivePullAppliesFirstTimeUnionDespiteCacheFailures() {
         prepareDrive()
+        mockkObject(LiveTvAutoBackups)
+        every { LiveTvAutoBackups.save(any(), any()) } returns true
         val remote = remote()
         cache("drive").writeText("damaged comparison cache")
         failSealing()
