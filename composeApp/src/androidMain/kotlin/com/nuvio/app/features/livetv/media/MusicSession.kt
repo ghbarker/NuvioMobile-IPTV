@@ -32,12 +32,10 @@ internal fun ResponseBody.readSmallText(): String {
     return string()
 }
 
+/** http is allowed: a Navidrome or WebDAV server on a home network often has no certificate. */
 internal fun serverBase(raw: String): String {
     val url = raw.trim().toHttpUrl()
     require(url.username.isEmpty() && url.password.isEmpty() && url.query == null && url.fragment == null)
-    require(url.isHttps || url.host == "localhost" || url.host == "127.0.0.1") {
-        "Use HTTPS for your music server."
-    }
     return url.toString().trimEnd('/') + "/"
 }
 

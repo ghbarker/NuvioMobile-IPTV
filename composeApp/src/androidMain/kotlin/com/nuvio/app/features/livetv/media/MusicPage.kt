@@ -287,7 +287,7 @@ internal fun ColumnScope.MusicPage(profile: Int) {
                             for (type in listOf("Navidrome", "WebDAV")) com.nuvio.app.core.ui.Chip(type, selected == type,
                                 onClick = { server = type; error = false }, enabled = !connecting)
                         }
-                        OutlinedTextField(url, { url = it }, singleLine = true, label = { Text("https://") })
+                        OutlinedTextField(url, { url = it }, singleLine = true, label = { Text("http:// / https://") })
                         OutlinedTextField(username, { username = it }, singleLine = true, label = { Text(stringResource(R.string.nt_user)) })
                         OutlinedTextField(password, { password = it }, singleLine = true, label = { Text(stringResource(R.string.nt_password)) },
                             visualTransformation = PasswordVisualTransformation())
