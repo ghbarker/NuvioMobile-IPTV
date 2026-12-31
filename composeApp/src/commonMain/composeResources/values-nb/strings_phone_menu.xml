@@ -16,4 +16,7 @@
     <string name="settings_root_music_description">Musikkbiblioteket ditt og avspilling</string>
     <string name="settings_media_open">Åpne %1$s</string>
     <string name="settings_media_open_desc">Konto, kilder og mer finner du inne på siden</string>
+    <string name="phone_menu_off_menu_only">Bare av menyen</string>
+    <string name="phone_menu_off_menu_only_description">Ingen side i menyen; fortsatt i Søk og i strømlisten</string>
+    <string name="phone_menu_off_everywhere_description">Ingen steder: ingen side, ingen søkeresultater, ikke i strømlisten</string>
 </resources>

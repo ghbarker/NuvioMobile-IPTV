@@ -36,7 +36,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +48,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.app.core.ui.DialogButton
+import com.nuvio.app.core.ui.DialogButtons
+import com.nuvio.app.core.ui.DialogOption
+import com.nuvio.app.core.ui.DialogSurface
 import com.nuvio.app.core.ui.NuvioDragHandle
 import com.nuvio.app.core.ui.NuvioReorderableItem
 import com.nuvio.app.core.ui.NuvioScreen
@@ -70,6 +76,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.action_cancel
+import nuvio.composeapp.generated.resources.phone_menu_off_everywhere_description
+import nuvio.composeapp.generated.resources.phone_menu_off_menu_only
+import nuvio.composeapp.generated.resources.phone_menu_off_menu_only_description
 import nuvio.composeapp.generated.resources.compose_nav_home
 import nuvio.composeapp.generated.resources.compose_nav_library
 import nuvio.composeapp.generated.resources.compose_nav_search
@@ -282,6 +292,13 @@ internal object PhoneMenu {
             save(layout.copy(bar = layout.bar - page, hidden = layout.hidden + page))
         } else {
             setFeatureEnabled(page, false)
+        }
+    }
+
+    /** The TV's two ways off: only out of the menu, or On Demand nowhere at all. */
+    fun switchOnDemandOff(everywhere: Boolean) {
+        LiveTvPreferences.updateSettings {
+            it.copy(onDemandEnabled = !everywhere, onDemandInSidebar = false)
         }
     }
 
@@ -505,6 +522,14 @@ private fun androidx.compose.foundation.lazy.LazyItemScope.PhoneMenuRow(
     val labels = MenuPage.entries.associateWith { it.label() }
     val on = PhoneMenu.isOn(page, layout, live, sports.showInSidebar)
     val inBar = page in layout.bar
+    var askOnDemandOff by remember { mutableStateOf(false) }
+    if (askOnDemandOff) {
+        OnDemandOffDialog(
+            menuOnlyNow = !on && live.onDemandEnabled,
+            everywhereNow = !live.onDemandEnabled,
+            onDismiss = { askOnDemandOff = false },
+        )
+    }
     NuvioReorderableItem(key = PhoneMenu.rowKey(page), enabled = page != MenuPage.Home) { handle, dragging ->
         Column(modifier = Modifier.settingsCardSegment(isFirst = isFirst, isLast = isLast, isLifted = dragging)) {
             if (!isFirst) SettingsGroupDivider(isTablet = isTablet)
@@ -540,7 +565,7 @@ private fun androidx.compose.foundation.lazy.LazyItemScope.PhoneMenuRow(
                         }
                         if (page.canTurnOff) {
                             PlaceChip(stringResource(Res.string.phone_menu_off), selected = !on) {
-                                PhoneMenu.turnOff(page)
+                                if (page == MenuPage.OnDemand) askOnDemandOff = true else PhoneMenu.turnOff(page)
                             }
                         }
                     }
@@ -557,6 +582,29 @@ private fun androidx.compose.foundation.lazy.LazyItemScope.PhoneMenuRow(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun OnDemandOffDialog(menuOnlyNow: Boolean, everywhereNow: Boolean, onDismiss: () -> Unit) {
+    fun pick(everywhere: Boolean) {
+        PhoneMenu.switchOnDemandOff(everywhere)
+        onDismiss()
+    }
+    DialogSurface(onDismissRequest = onDismiss, title = MenuPage.OnDemand.label()) {
+        DialogOption(
+            text = stringResource(Res.string.phone_menu_off_menu_only),
+            description = stringResource(Res.string.phone_menu_off_menu_only_description),
+            selected = menuOnlyNow,
+            onClick = { pick(everywhere = false) },
+        )
+        DialogOption(
+            text = stringResource(Res.string.phone_menu_off),
+            description = stringResource(Res.string.phone_menu_off_everywhere_description),
+            selected = everywhereNow,
+            onClick = { pick(everywhere = true) },
+        )
+        DialogButtons { DialogButton(text = stringResource(Res.string.action_cancel), onClick = onDismiss) }
     }
 }
 

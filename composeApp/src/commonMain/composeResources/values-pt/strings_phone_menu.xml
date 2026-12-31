@@ -16,4 +16,7 @@
     <string name="settings_root_music_description">A sua biblioteca de música e reprodução</string>
     <string name="settings_media_open">Abrir %1$s</string>
     <string name="settings_media_open_desc">Conta, fontes e mais estão dentro da página</string>
+    <string name="phone_menu_off_menu_only">Só fora do menu</string>
+    <string name="phone_menu_off_menu_only_description">Sem página no menu; continua na Pesquisa e na lista de transmissões</string>
+    <string name="phone_menu_off_everywhere_description">Em lado nenhum: sem página, sem resultados na Pesquisa, fora da lista de transmissões</string>
 </resources>
