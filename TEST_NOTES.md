@@ -16,5 +16,6 @@ too. Typing in the box uses the box instead and leaves this file alone.
 ## Good to know
 
 ## Fixed
+- Downloads saved in a folder on a card or drive that's no longer there, or whose file was already deleted, can be removed from Downloads. If the file is still on the drive, it stays there.
 
 ## Thanks
