@@ -57,6 +57,8 @@ uses the box instead and leaves this file alone.
 - When an add-on stream of a game stops working, the app asks that add-on for a new link before it switches to another channel. To test: watch a game on an add-on stream for a long time, or open one whose links are old, and check it comes back on the same stream; with a stream that's really dead, check it still moves to another channel within a few seconds. A report has the line "trying a new link from its add-on" when it happened.
 
 ## Fixed
+- With Score Delay on, opening the app shows the current score right away instead of an old one until the delay has passed. Changes after that are still delayed.
+  - To test: Score Delay on 60 seconds, a live game on. Open Sports, close the app fully, wait for the score to change and open it again: the new score shows within a few seconds. The next goal still waits 60 seconds, and no old goal pops up as an alert.
 - Favorites, your own groups and hidden or locked groups you set to "This profile" or "All profiles" are combined between your devices, instead of one device's list replacing the other's.
   - To test, same account and profile on TV and phone: 1) On the phone, Profiles & Sync, Other settings, set Favorite channels to "This profile". Wait a minute, open Live TV on the TV: the favorites of both are there on both. 2) Add one on each device and remove one: both end up with the same list. 3) The same with a hidden group.
 - How often playlists and guides update now syncs between your devices.
@@ -189,6 +191,7 @@ uses the box instead and leaves this file alone.
   - To test: after the daily data update (about 4:15 AM Eastern), Sports › Pick Your Teams › More Sports lists them. Follow Alpine Skiing: races show their place, two downhills in a row both show, and a race with no time yet says "Time to be confirmed".
 
 ## Thanks
+- CoreyHayward, for showing the current score right away with Score Delay on.
 - deirdeezy, who found why USA games missed their add-on streams and sent a fix.
 - Scottrulz, who found why protected channels only played in Multiview and sent a fix.
 - dwk001, for Point Spread in Sports.
