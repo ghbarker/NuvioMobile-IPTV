@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,6 +48,7 @@ import nuvio.composeapp.generated.resources.action_delete
 import nuvio.composeapp.generated.resources.livetv_add_favorite_group
 import nuvio.composeapp.generated.resources.livetv_addon_guide_matching_off
 import nuvio.composeapp.generated.resources.livetv_addon_guide_matching_on
+import nuvio.composeapp.generated.resources.livetv_action_hide_group
 import nuvio.composeapp.generated.resources.livetv_update_now
 import nuvio.composeapp.generated.resources.livetv_recent_clear
 import nuvio.composeapp.generated.resources.livetv_recent_cleared
@@ -93,6 +95,12 @@ internal fun GroupActionsSheet(group: ChannelGroup, channels: List<LiveChannel> 
             title = stringResource(if (favorite) Res.string.livetv_remove_favorite_group else Res.string.livetv_add_favorite_group),
             icon = if (favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
             onClick = { LiveTvPreferences.setGroupFavorite(group.id, !favorite); close() },
+        )
+        // The same switch as in Manage groups and channels, where a hidden group can be shown again.
+        if (!group.special) NuvioBottomSheetActionRow(
+            title = stringResource(Res.string.livetv_action_hide_group),
+            icon = Icons.Filled.VisibilityOff,
+            onClick = { LiveTvPreferences.setGroupHidden(group.id, true); close() },
         )
         // Favorites / your own groups: put them in A–Z order once (you can still rearrange them after).
         if ((group.id == ChannelGroup.FAVORITES || group.id.startsWith(ChannelGroup.CUSTOM_PREFIX)) && channels.size > 1) {
