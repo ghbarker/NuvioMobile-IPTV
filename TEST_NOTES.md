@@ -14,7 +14,12 @@ too. Typing in the box uses the box instead and leaves this file alone.
 - Tidy View opens faster, because the finished page is saved, and it finds more directors.
 - Games now have your Sports card design everywhere a poster shows, instead of your guide provider's picture: search, Recordings, replays, the Calendar and Home's channel rows. Recordings and replays never show the score.
 
-## From Nuvio Mobile 1.1.0-beta.12
+## From Nuvio Mobile 1.1.0
+- Subtitles stay on when the player has to switch decoders.
+- Styled (ASS) subtitles from add-ons show even when you have a preferred subtitle language, and turning them on no longer loses your place.
+- An audio track you pick while a video is still loading is used, and the right one comes back when several have the same name.
+- New icons for Watched and Add to library on title pages.
+- More of Nuvio's texts are translated into Spanish, French, Portuguese (Brazil) and Vietnamese.
 
 ## Good to know
 
