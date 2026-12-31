@@ -15,7 +15,11 @@ import com.nuvio.app.MenuPage
 import com.nuvio.app.PhoneMenu
 import com.nuvio.app.core.ui.NuvioTheme
 import com.nuvio.app.features.livetv.data.LiveTvPreferences
+import com.nuvio.app.features.livetv.data.LiveTvPreferencesStore
 import com.nuvio.app.features.livetv.data.PrefValue
+import com.nuvio.app.features.livetv.sync.LiveTvDriveHttp
+import com.nuvio.app.features.livetv.sync.SyncParts
+import com.nuvio.app.features.sharing.SharingPolicy
 import com.nuvio.app.phoneMenuSettingsContent
 import org.junit.After
 import org.junit.Before
@@ -23,6 +27,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -115,11 +120,37 @@ class PhoneMenuTest {
     @Test fun aSecondaryProfilesOnDemandChangeLeavesThePrimaryProfileEnabled() {
         LiveTvPreferences.onProfileChanged(2)
         PhoneMenu.turnOff(MenuPage.OnDemand)
-        assertFalse(LiveTvPreferences.currentSettings().onDemandEnabled)
+        assertFalse(LiveTvPreferences.currentSettings().onDemandInSidebar)
         LiveTvPreferences.onProfileChanged(1)
-        assertTrue(LiveTvPreferences.currentSettings().onDemandEnabled)
+        assertTrue(LiveTvPreferences.currentSettings().onDemandInSidebar)
         LiveTvPreferences.onProfileChanged(2)
-        assertFalse(LiveTvPreferences.currentSettings().onDemandEnabled)
+        assertFalse(LiveTvPreferences.currentSettings().onDemandInSidebar)
+        assertTrue(LiveTvPreferences.currentSettings().onDemandEnabled)
+    }
+
+    @Test fun onDemandTakenOutOfTheMenuOnATvIsOffInThePhonesMenu() {
+        LiveTvDriveHttp.initialize(RuntimeEnvironment.getApplication())
+        SharingPolicy.install(null) { true }
+        val tv = LiveTvPreferencesStore().apply {
+            installPersistence({ null }, {})
+            updateSettings { it.copy(onDemandInSidebar = false) }
+        }
+        val phone = LiveTvPreferencesStore().apply { installPersistence({ null }, {}) }
+
+        phone.importFromSync(SyncParts.keep(SyncParts.strip(tv.exportForSync()), phone.exportForSync()))
+
+        val settings = phone.currentSettings()
+        assertTrue(settings.onDemandEnabled)
+        assertFalse(PhoneMenu.isOn(MenuPage.OnDemand, PhoneMenu.defaultLayout, settings, sportsOn = true))
+    }
+
+    @Test fun turningOnDemandOnPutsItBackInTheMenuHoweverTheTvLeftIt() {
+        for (enabled in listOf(true, false)) {
+            LiveTvPreferences.updateSettings { it.copy(onDemandEnabled = enabled, onDemandInSidebar = false) }
+            PhoneMenu.setFeatureEnabled(MenuPage.OnDemand, true)
+            assertTrue(LiveTvPreferences.currentSettings().onDemandEnabled)
+            assertTrue(LiveTvPreferences.currentSettings().onDemandInSidebar)
+        }
     }
 
     @Test fun theActualMenuHidesShortcutsAndRestoresThemToMore() {
@@ -135,13 +166,13 @@ class PhoneMenuTest {
         }
     }
 
-    @Test fun onDemandUsesItsOwnFeatureSwitchAndLeavesOtherChoicesAlone() {
+    @Test fun onDemandOffTakesItOutOfTheMenuAndKeepsTheFeatureOn() {
         showMenu()
         val before = LiveTvPreferences.currentSettings()
         click(MenuPage.OnDemand, "On Demand", "Off")
-        assertEquals(before.copy(onDemandEnabled = false), LiveTvPreferences.currentSettings())
+        assertEquals(before.copy(onDemandInSidebar = false), LiveTvPreferences.currentSettings())
         assertFalse(MenuPage.OnDemand in PhoneMenu.current().hidden)
-        compose.waitUntil { !LiveTvPreferences.settings.value.onDemandEnabled }
+        compose.waitUntil { !LiveTvPreferences.settings.value.onDemandInSidebar }
         click(MenuPage.OnDemand, "On Demand", "More")
         assertEquals(before, LiveTvPreferences.currentSettings())
     }
