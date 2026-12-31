@@ -269,7 +269,7 @@ internal object PhoneMenu {
         when (page) {
             MenuPage.LiveTv -> live.showInSidebar
             MenuPage.Sports -> sportsOn
-            MenuPage.OnDemand -> live.onDemandEnabled
+            MenuPage.OnDemand -> live.onDemandEnabled && live.onDemandInSidebar
             MenuPage.NuTube -> live.videosEnabled
             MenuPage.Music -> live.musicEnabled
             else -> page !in layout.hidden
@@ -289,7 +289,10 @@ internal object PhoneMenu {
         when (page) {
             MenuPage.LiveTv -> LiveTvPreferences.updateSettings { it.copy(showInSidebar = on) }
             MenuPage.Sports -> SportsRepository.updateSettings { it.copy(showInSidebar = on) }
-            MenuPage.OnDemand -> LiveTvPreferences.updateSettings { it.copy(onDemandEnabled = on) }
+            // Off only takes it out of the menu (the TV's choice too), so its streams stay on Home.
+            MenuPage.OnDemand -> LiveTvPreferences.updateSettings {
+                it.copy(onDemandEnabled = on || it.onDemandEnabled, onDemandInSidebar = on)
+            }
             MenuPage.NuTube -> LiveTvPreferences.updateSettings { it.copy(videosEnabled = on) }
             MenuPage.Music -> LiveTvPreferences.updateSettings { it.copy(musicEnabled = on) }
             else -> Unit
@@ -304,7 +307,7 @@ internal fun rememberVisibleMenuPages(): Set<MenuPage> {
     val sports by remember { SportsRepository.settings }.collectAsStateWithLifecycle()
     val playlists by LiveTvPreferences.playlists.collectAsStateWithLifecycle()
     val hasOnDemand by OnDemandRepository.hasContent.collectAsStateWithLifecycle()
-    val onDemand = live.onDemandEnabled && (hasOnDemand || playlists.any { it.enabled && it.importVod })
+    val onDemand = live.onDemandEnabled && live.onDemandInSidebar && (hasOnDemand || playlists.any { it.enabled && it.importVod })
     return remember(live.showInSidebar, sports.showInSidebar, live.videosEnabled, live.musicEnabled, onDemand) {
         MenuPage.entries.filter { page ->
             when (page) {
