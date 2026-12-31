@@ -699,6 +699,7 @@ internal object LiveTvCloudSync {
         requireAccount(uid)
         if (!written) runCatching { LiveTvFiles.delete(LiveTvDirs.STATE, BASE_FILE) }
         if (written) store.putString(KEY_BASE_USER, uid)
+        SyncParts.formerLooksMet()
         store.putLong(KEY_LAST_SYNC, LiveTvClock.nowMs())
         store.putString(KEY_LOCAL_HASH, localHash())
         SyncParts.clearFresh()
@@ -709,7 +710,7 @@ internal object LiveTvCloudSync {
     private fun readBase(uid: String): JsonObject? {
         if (store.getString(KEY_BASE_USER) != uid) return null
         return runCatching {
-            LiveTvFiles.readSmall(LiveTvDirs.STATE, BASE_FILE)?.let { parseObject(it) }
+            LiveTvFiles.readSmall(LiveTvDirs.STATE, BASE_FILE)?.let { SyncParts.withoutFormerLooks(parseObject(it)) }
         }.getOrNull()
     }
 
