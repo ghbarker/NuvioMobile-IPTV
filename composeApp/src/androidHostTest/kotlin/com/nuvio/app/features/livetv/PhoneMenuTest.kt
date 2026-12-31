@@ -168,15 +168,33 @@ class PhoneMenuTest {
         }
     }
 
-    @Test fun onDemandOffTakesItOutOfTheMenuAndKeepsTheFeatureOn() {
+    @Test fun onDemandOffAsksWhichOffAndTheMenuOnlyChoiceKeepsTheFeatureOn() {
         showMenu()
         val before = LiveTvPreferences.currentSettings()
         click(MenuPage.OnDemand, "On Demand", "Off")
+        assertEquals(before, LiveTvPreferences.currentSettings())
+        choose("No page in the menu; still in Search and in the stream list")
         assertEquals(before.copy(onDemandInSidebar = false), LiveTvPreferences.currentSettings())
         assertFalse(MenuPage.OnDemand in PhoneMenu.current().hidden)
         compose.waitUntil { !LiveTvPreferences.settings.value.onDemandInSidebar }
         click(MenuPage.OnDemand, "On Demand", "More")
         assertEquals(before, LiveTvPreferences.currentSettings())
+    }
+
+    @Test fun onDemandCanBeSwitchedOffEverywhereAndBackOn() {
+        showMenu()
+        val before = LiveTvPreferences.currentSettings()
+        click(MenuPage.OnDemand, "On Demand", "Off")
+        choose("Nowhere: no page, no Search results, not in the stream list")
+        assertEquals(before.copy(onDemandEnabled = false, onDemandInSidebar = false), LiveTvPreferences.currentSettings())
+        compose.waitUntil { !LiveTvPreferences.settings.value.onDemandEnabled }
+        click(MenuPage.OnDemand, "On Demand", "More")
+        assertEquals(before, LiveTvPreferences.currentSettings())
+    }
+
+    private fun choose(description: String) {
+        compose.onNode(hasText(description) and hasClickAction()).performClick()
+        compose.waitForIdle()
     }
 
     private fun showMenu() {
